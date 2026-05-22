@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>क्विज़ दुनिया</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Yatra+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Rozha+One&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --laal:#E8294A;--neela:#2563EB;--hara:#059669;--peela:#D97706;
+  --laal-d:#c0392b;--neela-d:#1d4ed8;--hara-d:#047857;--peela-d:#b45309;
+  --bg:#f0f4ff;--card:rgba(255,255,255,0.82);--card2:rgba(255,255,255,0.7);--card3:rgba(240,245,255,0.85);
+  --text:#1a1a2e;--text2:#4a4a6a;--text3:#8888aa;
+  --gold:#c47f00;--silver:#707070;--bronze:#8B4513;
+  --border:rgba(80,80,180,0.13);
+  --glow-gold:rgba(196,127,0,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Hind','Noto Sans Devanagari','Baloo 2',sans-serif;background:#f0f4ff;color:var(--text);font-size:20px}
+
+/* ===== LIGHT ANIMATED BACKGROUND ===== */
+body{
+  background:#eef2ff;
+  position:relative;
+}
+
+/* Base light gradient that shifts */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 700px 600px at 0% 0%,   rgba(167,139,250,0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 600px 500px at 100% 100%, rgba(96,165,250,0.25) 0%, transparent 65%),
+    radial-gradient(ellipse 500px 450px at 100% 0%,  rgba(251,146,60,0.2)  0%, transparent 65%),
+    radial-gradient(ellipse 500px 400px at 0% 100%,  rgba(52,211,153,0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 400px 350px at 50% 50%,  rgba(244,114,182,0.15) 0%, transparent 65%),
+    linear-gradient(135deg,#eef2ff 0%,#f5f0ff 40%,#eff6ff 70%,#f0fdf4 100%);
+  animation:bgFloat 16s ease-in-out infinite alternate;
+}
+@keyframes bgFloat{
+  0%{
+    background:
+      radial-gradient(ellipse 700px 600px at 0% 0%,   rgba(167,139,250,0.28) 0%,transparent 65%),
+      radial-gradient(ellipse 600px 500px at 100% 100%,rgba(96,165,250,0.25) 0%,transparent 65%),
+      radial-gradient(ellipse 500px 450px at 100% 0%, rgba(251,146,60,0.2)  0%,transparent 65%),
+      radial-gradient(ellipse 500px 400px at 0% 100%, rgba(52,211,153,0.22) 0%,transparent 65%),
+      radial-gradient(ellipse 400px 350px at 50% 50%, rgba(244,114,182,0.15) 0%,transparent 65%),
+      linear-gradient(135deg,#eef2ff 0%,#f5f0ff 40%,#eff6ff 70%,#f0fdf4 100%);
+  }
+  25%{
+    background:
+      radial-gradient(ellipse 700px 600px at 80% 20%,  rgba(99,102,241,0.25) 0%,transparent 65%),
+      radial-gradient(ellipse 600px 500px at 10% 80%,  rgba(59,130,246,0.22) 0%,transparent 65%),
+      radial-gradient(ellipse 500px 450px at 50% 90%,  rgba(249,115,22,0.2)  0%,transparent 65%),
+      radial-gradient(ellipse 500px 400px at 90% 10%,  rgba(16,185,129,0.22) 0%,transparent 65%),
+      radial-gradient(ellipse 400px 350px at 30% 40%,  rgba(236,72,153,0.15) 0%,transparent 65%),
+      linear-gradient(135deg,#f0f4ff 0%,#fdf4ff 40%,#f0f9ff 70%,#ecfdf5 100%);
+  }
+  50%{
+    background:
+      radial-gradient(ellipse 700px 600px at 60% 80%,  rgba(139,92,246,0.26) 0%,transparent 65%),
+      radial-gradient(ellipse 600px 500px at 30% 20%,  rgba(56,189,248,0.24) 0%,transparent 65%),
+      radial-gradient(ellipse 500px 450px at 90% 50%,  rgba(251,191,36,0.2)  0%,transparent 65%),
+      radial-gradient(ellipse 500px 400px at 10% 60%,  rgba(34,197,94,0.2)   0%,transparent 65%),
+      radial-gradient(ellipse 400px 350px at 70% 30%,  rgba(248,113,113,0.18) 0%,transparent 65%),
+      linear-gradient(135deg,#f5f3ff 0%,#eff6ff 40%,#ecfeff 70%,#f0fdf4 100%);
+  }
+  75%{
+    background:
+      radial-gradient(ellipse 700px 600px at 20% 70%,  rgba(168,85,247,0.24) 0%,transparent 65%),
+      radial-gradient(ellipse 600px 500px at 80% 30%,  rgba(37,99,235,0.23)  0%,transparent 65%),
+      radial-gradient(ellipse 500px 450px at 40% 10%,  rgba(245,158,11,0.22) 0%,transparent 65%),
+      radial-gradient(ellipse 500px 400px at 60% 90%,  rgba(20,184,166,0.2)  0%,transparent 65%),
+      radial-gradient(ellipse 400px 350px at 15% 25%,  rgba(239,68,68,0.15)  0%,transparent 65%),
+      linear-gradient(135deg,#faf5ff 0%,#eff6ff 40%,#f0fdfa 70%,#fef9c3 100%);
+  }
+  100%{
+    background:
+      radial-gradient(ellipse 700px 600px at 40% 10%,  rgba(124,58,237,0.26) 0%,transparent 65%),
+      radial-gradient(ellipse 600px 500px at 70% 70%,  rgba(96,165,250,0.23) 0%,transparent 65%),
+      radial-gradient(ellipse 500px 450px at 20% 50%,  rgba(253,186,116,0.2) 0%,transparent 65%),
+      radial-gradient(ellipse 500px 400px at 85% 40%,  rgba(52,211,153,0.22) 0%,transparent 65%),
+      radial-gradient(ellipse 400px 350px at 55% 65%,  rgba(251,113,133,0.16) 0%,transparent 65%),
+      linear-gradient(135deg,#eef2ff 0%,#f5f0ff 40%,#eff6ff 70%,#f0fdf4 100%);
+  }
+}
+
+/* Animated floating bubbles */
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle 18px at 8% 15%,  rgba(99,102,241,0.35) 0%,transparent 100%),
+    radial-gradient(circle 12px at 92% 25%,  rgba(236,72,153,0.4)  0%,transparent 100%),
+    radial-gradient(circle 22px at 20% 70%,  rgba(16,185,129,0.35) 0%,transparent 100%),
+    radial-gradient(circle 14px at 75% 80%,  rgba(251,146,60,0.4)  0%,transparent 100%),
+    radial-gradient(circle 10px at 50% 30%,  rgba(59,130,246,0.45) 0%,transparent 100%),
+    radial-gradient(circle 16px at 35% 90%,  rgba(168,85,247,0.38) 0%,transparent 100%),
+    radial-gradient(circle 8px  at 85% 55%,  rgba(234,179,8,0.5)   0%,transparent 100%),
+    radial-gradient(circle 20px at 65% 10%,  rgba(239,68,68,0.3)   0%,transparent 100%),
+    radial-gradient(circle 13px at 5% 50%,   rgba(20,184,166,0.4)  0%,transparent 100%),
+    radial-gradient(circle 11px at 55% 60%,  rgba(139,92,246,0.35) 0%,transparent 100%);
+  animation:bubblesFloat 20s ease-in-out infinite alternate;
+}
+@keyframes bubblesFloat{
+  0%{
+    background:
+      radial-gradient(circle 18px at 8%  15%, rgba(99,102,241,0.35) 0%,transparent 100%),
+      radial-gradient(circle 12px at 92% 25%, rgba(236,72,153,0.4)  0%,transparent 100%),
+      radial-gradient(circle 22px at 20% 70%, rgba(16,185,129,0.35) 0%,transparent 100%),
+      radial-gradient(circle 14px at 75% 80%, rgba(251,146,60,0.4)  0%,transparent 100%),
+      radial-gradient(circle 10px at 50% 30%, rgba(59,130,246,0.45) 0%,transparent 100%),
+      radial-gradient(circle 16px at 35% 90%, rgba(168,85,247,0.38) 0%,transparent 100%),
+      radial-gradient(circle 8px  at 85% 55%, rgba(234,179,8,0.5)   0%,transparent 100%),
+      radial-gradient(circle 20px at 65% 10%, rgba(239,68,68,0.3)   0%,transparent 100%),
+      radial-gradient(circle 13px at 5%  50%, rgba(20,184,166,0.4)  0%,transparent 100%),
+      radial-gradient(circle 11px at 55% 60%, rgba(139,92,246,0.35) 0%,transparent 100%);
+  }
+  50%{
+    background:
+      radial-gradient(circle 22px at 15% 35%, rgba(99,102,241,0.4)  0%,transparent 100%),
+      radial-gradient(circle 16px at 80% 60%, rgba(236,72,153,0.45) 0%,transparent 100%),
+      radial-gradient(circle 14px at 40% 85%, rgba(16,185,129,0.4)  0%,transparent 100%),
+      radial-gradient(circle 18px at 60% 20%, rgba(251,146,60,0.45) 0%,transparent 100%),
+      radial-gradient(circle 13px at 25% 55%, rgba(59,130,246,0.5)  0%,transparent 100%),
+      radial-gradient(circle 10px at 70% 40%, rgba(168,85,247,0.42) 0%,transparent 100%),
+      radial-gradient(circle 20px at 90% 75%, rgba(234,179,8,0.45)  0%,transparent 100%),
+      radial-gradient(circle 12px at 45% 5%,  rgba(239,68,68,0.38)  0%,transparent 100%),
+      radial-gradient(circle 17px at 10% 75%, rgba(20,184,166,0.42) 0%,transparent 100%),
+      radial-gradient(circle 9px  at 35% 45%, rgba(139,92,246,0.4)  0%,transparent 100%);
+  }
+  100%{
+    background:
+      radial-gradient(circle 16px at 28% 22%, rgba(99,102,241,0.38) 0%,transparent 100%),
+      radial-gradient(circle 20px at 72% 88%, rgba(236,72,153,0.42) 0%,transparent 100%),
+      radial-gradient(circle 11px at 55% 45%, rgba(16,185,129,0.4)  0%,transparent 100%),
+      radial-gradient(circle 24px at 18% 65%, rgba(251,146,60,0.35) 0%,transparent 100%),
+      radial-gradient(circle 8px  at 88% 12%, rgba(59,130,246,0.48) 0%,transparent 100%),
+      radial-gradient(circle 19px at 42% 78%, rgba(168,85,247,0.4)  0%,transparent 100%),
+      radial-gradient(circle 12px at 65% 32%, rgba(234,179,8,0.48)  0%,transparent 100%),
+      radial-gradient(circle 15px at 8%  88%, rgba(239,68,68,0.35)  0%,transparent 100%),
+      radial-gradient(circle 10px at 78% 42%, rgba(20,184,166,0.45) 0%,transparent 100%),
+      radial-gradient(circle 14px at 22% 12%, rgba(139,92,246,0.38) 0%,transparent 100%);
+  }
+}
+#animated-bg{display:none}
+.app{display:flex;flex-direction:column;height:100vh;overflow:hidden;position:relative;z-index:1}
+.menubar{display:flex;align-items:center;gap:4px;padding:0 16px;height:64px;background:rgba(255,255,255,0.92);border-bottom:1px solid rgba(100,100,200,0.15);backdrop-filter:blur(20px);flex-shrink:0;z-index:100;position:relative;box-shadow:0 2px 24px rgba(99,102,241,0.15)}
+.menu-logo{font-size:1.75rem;font-weight:900;font-family:'Rozha One','Baloo 2',sans-serif;background:linear-gradient(135deg,#6366f1,#ec4899,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-right:10px;white-space:nowrap;letter-spacing:0px;text-shadow:none;line-height:1.4;padding:4px 0}
+.menu-item{display:flex;align-items:center;gap:6px;padding:8px 14px;border:none;background:transparent;color:var(--text2);cursor:pointer;border-radius:10px;font-family:'Hind','Noto Sans Devanagari',sans-serif;font-size:1.05rem;font-weight:700;transition:all 0.2s;white-space:nowrap}
+.menu-item:hover,.menu-item.active{background:rgba(99,102,241,0.1);color:var(--neela)}
+.menu-item .icon{font-size:1rem}
+.menu-sep{width:1px;height:24px;background:var(--border);margin:0 4px;flex-shrink:0}
+.menu-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.music-btn{background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.3);color:var(--neela);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:0.85rem;transition:all 0.2s}
+.music-btn:hover{background:rgba(99,102,241,0.2)}
+
+.screen{display:none;flex:1;overflow-y:auto;padding:16px;animation:fadeUp 0.35s ease;background:transparent}
+.screen.active{display:flex;flex-direction:column;align-items:center;width:100%}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}
+
+.card{background:rgba(255,255,255,0.92);border:1px solid rgba(99,102,241,0.15);border-radius:20px;padding:24px;width:100%;box-shadow:0 8px 32px rgba(99,102,241,0.1),0 2px 8px rgba(0,0,0,0.06);backdrop-filter:blur(12px)}
+.card-title{font-size:1.6rem;font-weight:800;margin-bottom:18px;color:var(--neela);display:flex;align-items:center;gap:8px;font-family:'Hind','Noto Sans Devanagari',sans-serif;line-height:1.5}
+.section-head{font-size:2rem;font-weight:900;text-align:center;margin:16px 0 22px;background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:'Rozha One','Noto Sans Devanagari',sans-serif;line-height:1.5}
+
+.btn{display:block;width:100%;padding:18px 22px;border:none;border-radius:14px;cursor:pointer;font-family:inherit;font-size:1.25rem;font-weight:700;transition:all 0.2s}
+.btn:active{transform:scale(0.97)}
+.btn-laal{background:linear-gradient(135deg,var(--laal),var(--laal-d));color:#fff;box-shadow:0 6px 20px rgba(232,41,74,0.3);margin-bottom:10px}
+.btn-neela{background:linear-gradient(135deg,var(--neela),var(--neela-d));color:#fff;box-shadow:0 6px 20px rgba(37,99,235,0.3);margin-bottom:10px}
+.btn-hara{background:linear-gradient(135deg,var(--hara),var(--hara-d));color:#fff;box-shadow:0 6px 20px rgba(5,150,105,0.3)}
+.btn-gold{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-weight:900;box-shadow:0 6px 20px rgba(99,102,241,0.35)}
+.btn-gray{background:rgba(99,102,241,0.08);color:var(--text2);border:1px solid rgba(99,102,241,0.2)}
+.btn-sm{padding:8px 14px;font-size:0.82rem;width:auto;display:inline-flex;align-items:center;gap:5px}
+.mt8{margin-top:8px} .mt12{margin-top:12px} .mt16{margin-top:16px} .mt20{margin-top:20px}
+.mb8{margin-bottom:8px} .mb12{margin-bottom:12px}
+
+.input-group{margin-bottom:14px}
+.input-label{font-size:1.1rem;color:var(--text2);margin-bottom:5px;font-weight:700;display:block;letter-spacing:0.5px}
+.input-field{width:100%;padding:16px 18px;background:rgba(255,255,255,0.9);border:1.5px solid rgba(99,102,241,0.25);border-radius:12px;color:var(--text);font-family:inherit;font-size:1.2rem;outline:none;transition:border-color 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.input-field:focus{border-color:rgba(99,102,241,0.6);box-shadow:0 0 0 3px rgba(99,102,241,0.1)}
+.input-field::placeholder{color:var(--text3)}
+
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;width:100%;max-width:900px;padding-bottom:20px}
+.game-card{background:rgba(255,255,255,0.88);border:1px solid rgba(99,102,241,0.15);border-radius:18px;padding:20px;transition:all 0.2s;cursor:pointer;position:relative;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(99,102,241,0.08)}
+.game-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,0.04) 0%,transparent 60%);pointer-events:none}
+.game-card:hover{border-color:rgba(99,102,241,0.35);transform:translateY(-3px);box-shadow:0 12px 40px rgba(99,102,241,0.18)}
+.game-card-name{font-size:1.3rem;font-weight:800;margin-bottom:6px;color:var(--text)}
+.game-card-meta{font-size:0.92rem;color:var(--text2);margin-bottom:14px;display:flex;gap:12px;flex-wrap:wrap}
+.game-card-meta span{display:flex;align-items:center;gap:4px}
+.game-card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:0.72rem;font-weight:700}
+.badge-gold{background:rgba(255,215,0,0.15);color:var(--gold);border:1px solid rgba(255,215,0,0.25)}
+.badge-blue{background:rgba(30,144,255,0.15);color:var(--neela);border:1px solid rgba(30,144,255,0.25)}
+.badge-green{background:rgba(46,213,115,0.15);color:var(--hara);border:1px solid rgba(46,213,115,0.25)}
+.empty-state{text-align:center;padding:60px 20px;color:var(--text2)}
+.empty-icon{font-size:3.5rem;margin-bottom:16px;display:block}
+.empty-text{font-size:1rem;font-weight:600;margin-bottom:20px}
+
+/* ===== EDITOR ===== */
+.editor-wrap{width:100%;max-width:680px;padding-bottom:30px}
+.settings-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}
+.settings-label{font-size:0.88rem;color:var(--text2);font-weight:600;flex:1}
+.num-input{width:75px;text-align:center}
+.divider{height:1px;background:rgba(99,102,241,0.12);margin:16px 0}
+.q-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;padding:16px;background:linear-gradient(135deg,rgba(255,255,255,0.98) 0%,rgba(240,245,255,0.98) 100%);border-radius:16px;border:1.5px solid rgba(99,102,241,0.2);box-shadow:0 4px 16px rgba(99,102,241,0.1),0 1px 4px rgba(0,0,0,0.06)}
+.q-num{min-width:30px;height:30px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.8rem;margin-top:9px;flex-shrink:0}
+.q-content{flex:1}
+.q-input{width:100%;padding:11px 14px;background:rgba(255,255,255,0.9);border:1.5px solid rgba(99,102,241,0.2);border-radius:10px;color:var(--text);font-family:inherit;font-size:1.05rem;outline:none;margin-bottom:7px;resize:vertical;min-height:60px}
+.q-input:focus{border-color:rgba(99,102,241,0.5)}
+.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
+.opt-inp{padding:9px 12px;border:2px solid;border-radius:8px;font-family:inherit;font-size:0.95rem;outline:none;font-weight:600;width:100%;background:white}
+.opt-inp.a{border-color:rgba(239,68,68,0.5);color:#dc2626}
+.opt-inp.b{border-color:rgba(37,99,235,0.5);color:#1d4ed8}
+.opt-inp.c{border-color:rgba(5,150,105,0.5);color:#065f46}
+.opt-inp.d{border-color:rgba(217,119,6,0.5);color:#92400e}
+.opt-inp::placeholder{color:inherit;opacity:0.45}
+.correct-sel{width:100%;padding:7px 10px;background:rgba(255,255,255,0.9);border:1.5px solid rgba(99,102,241,0.25);border-radius:8px;color:var(--text);font-family:inherit;font-size:0.8rem;outline:none}
+.correct-sel option{background:#fff;color:#1a1a2e}
+.del-btn{background:rgba(255,71,87,0.15);border:none;color:var(--laal);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:0.9rem;margin-top:7px;transition:background 0.2s}
+.del-btn:hover{background:rgba(255,71,87,0.3)}
+.scrollable{max-height:55vh;overflow-y:auto;padding-right:4px;background:transparent}
+.scrollable::-webkit-scrollbar{width:4px}
+.scrollable::-webkit-scrollbar-thumb{background:rgba(99,102,241,0.3);border-radius:4px}
+
+/* ===== MEDIA UPLOAD ===== */
+.media-upload-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.media-btn{padding:6px 12px;border-radius:8px;border:1.5px dashed;background:transparent;cursor:pointer;font-size:0.75rem;font-weight:700;font-family:inherit;transition:all 0.2s;display:inline-flex;align-items:center;gap:4px}
+.media-btn.img-btn{border-color:rgba(30,144,255,0.4);color:var(--neela)}
+.media-btn.img-btn:hover{background:rgba(30,144,255,0.1)}
+.media-btn.audio-btn{border-color:rgba(46,213,115,0.4);color:var(--hara)}
+.media-btn.audio-btn:hover{background:rgba(46,213,115,0.1)}
+.media-btn.video-btn{border-color:rgba(255,71,87,0.4);color:var(--laal)}
+.media-btn.video-btn:hover{background:rgba(255,71,87,0.1)}
+.media-preview{margin-bottom:8px;border-radius:10px;overflow:hidden;max-height:280px;position:relative}
+.media-preview img{width:100%;max-height:280px;object-fit:cover;border-radius:10px;display:block}
+.media-preview video,.media-preview audio{width:100%;border-radius:10px;display:block}
+.media-preview .remove-media{position:absolute;top:6px;right:6px;background:rgba(0,0,0,0.7);border:none;color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.85rem}
+.media-type-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:10px;font-size:0.7rem;font-weight:700;margin-bottom:6px}
+.media-type-badge.img{background:rgba(30,144,255,0.15);color:var(--neela)}
+.media-type-badge.aud{background:rgba(46,213,115,0.15);color:var(--hara)}
+.media-type-badge.vid{background:rgba(255,71,87,0.15);color:var(--laal)}
+
+/* Word upload section */
+.word-upload-box{border:2px dashed rgba(99,102,241,0.5);border-radius:14px;padding:22px 18px;text-align:center;margin-bottom:16px;cursor:pointer;transition:all 0.25s;background:linear-gradient(135deg,rgba(99,102,241,0.12) 0%,rgba(236,72,153,0.10) 50%,rgba(251,146,60,0.10) 100%);position:relative;overflow:hidden}
+.word-upload-box::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,0.06),rgba(236,72,153,0.06));opacity:0;transition:opacity 0.25s;pointer-events:none}
+.word-upload-box:hover{background:linear-gradient(135deg,rgba(99,102,241,0.22) 0%,rgba(236,72,153,0.18) 50%,rgba(251,146,60,0.16) 100%);border-color:rgba(99,102,241,0.75);transform:translateY(-2px);box-shadow:0 8px 28px rgba(99,102,241,0.2)}
+.word-upload-box:hover::before{opacity:1}
+.word-upload-box .wu-icon{font-size:2.4rem;margin-bottom:8px;display:block;filter:drop-shadow(0 2px 6px rgba(99,102,241,0.3))}
+.word-upload-box .wu-text{font-size:0.9rem;color:#4338ca;line-height:1.5;font-weight:700}
+.word-upload-box .wu-hint{font-size:0.75rem;color:#6d28d9;margin-top:6px;opacity:0.8}
+
+/* ===== PIN BOX ===== */
+.pin-box{background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(168,85,247,0.08));border:2px solid rgba(99,102,241,0.35);border-radius:16px;padding:18px;text-align:center;margin:14px 0}
+.pin-label{font-size:0.75rem;color:var(--neela);font-weight:800;letter-spacing:3px;margin-bottom:6px}
+.pin-number{font-size:2.8rem;font-weight:900;letter-spacing:10px;color:#5b21b6;text-shadow:0 0 20px rgba(99,102,241,0.3)}
+.pin-link{font-size:0.7rem;color:var(--text2);margin-top:6px;word-break:break-all}
+
+.players-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.player-chip{background:rgba(99,102,241,0.1);border-radius:24px;padding:10px 20px;font-size:1.1rem;font-weight:700;border:1px solid rgba(99,102,241,0.3);animation:popIn 0.3s ease;display:flex;align-items:center;gap:6px;color:var(--text)}
+@keyframes popIn{from{transform:scale(0.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+.game-header{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:14px;padding:12px 20px;background:rgba(255,255,255,0.85);border-radius:16px;border:1px solid rgba(99,102,241,0.15);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(99,102,241,0.08)}
+.q-counter{font-size:1.1rem;color:var(--text2);font-weight:800}
+.score-disp{font-size:1.2rem;font-weight:900;color:#6366f1}
+.timer-ring{position:relative;width:72px;height:72px}
+.timer-svg{width:72px;height:72px;transform:rotate(-90deg)}
+.timer-track{fill:none;stroke:rgba(99,102,241,0.15);stroke-width:5}
+.timer-prog{fill:none;stroke:var(--hara);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 0.9s linear,stroke 0.5s}
+.timer-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:900}
+
+/* ===== QUESTION GAME ===== */
+.question-card{background:rgba(255,255,255,0.88);border:1px solid rgba(99,102,241,0.15);border-radius:18px;padding:26px 20px;width:100%;margin-bottom:14px;text-align:center;box-shadow:0 8px 32px rgba(99,102,241,0.1);backdrop-filter:blur(10px)}
+.q-text{font-size:clamp(1.3rem,4vw,1.7rem);font-weight:800;line-height:1.5;margin-bottom:10px}
+.q-media-display{margin:10px 0;border-radius:12px;overflow:hidden}
+.q-media-display img{width:100%;max-height:320px;object-fit:contain;border-radius:12px;display:block}
+.q-media-display video{width:100%;max-height:320px;border-radius:12px;display:block}
+.q-media-display audio{width:100%;border-radius:12px;display:block;margin-top:4px}
+.opts-container{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.opt-btn{padding:20px 14px;border:none;border-radius:16px;cursor:pointer;font-family:inherit;font-size:clamp(1rem,3vw,1.3rem);font-weight:800;text-align:center;transition:all 0.15s;position:relative;overflow:hidden;min-height:80px;display:flex;align-items:center;justify-content:center;line-height:1.3;word-break:break-word;box-shadow:0 5px 18px rgba(0,0,0,0.4);border:3px solid transparent}
+.opt-btn:active{transform:scale(0.95)}
+.opt-btn.laal{background:var(--laal);color:#fff;border-color:var(--laal-d);box-shadow:0 5px 18px rgba(255,71,87,0.4)}
+.opt-btn.neela{background:var(--neela);color:#fff;border-color:var(--neela-d);box-shadow:0 5px 18px rgba(30,144,255,0.4)}
+.opt-btn.hara{background:var(--hara);color:#fff;border-color:var(--hara-d);box-shadow:0 5px 18px rgba(46,213,115,0.4)}
+.opt-btn.peela{background:var(--peela);color:#fff;border-color:var(--peela-d);box-shadow:0 5px 18px rgba(255,165,2,0.4)}
+.opt-btn.sahi{border-color:#fff !important;box-shadow:0 0 0 3px #fff,0 6px 20px rgba(0,0,0,0.5) !important;animation:pulseSahi 0.5s ease}
+.opt-btn.galat{opacity:0.35;filter:grayscale(0.6)}
+@keyframes pulseSahi{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.opt-btn:disabled{cursor:not-allowed}
+.opt-letter{position:absolute;top:7px;left:9px;font-size:0.88rem;font-weight:900;opacity:0.65}
+.answer-result{text-align:center;margin-top:14px;font-size:1.4rem;font-weight:900;min-height:44px}
+
+.waiting-anim{display:flex;gap:7px;margin:18px auto}
+.dot{width:11px;height:11px;border-radius:50%;background:#6366f1;animation:bounce 1.2s ease infinite}
+.dot:nth-child(2){animation-delay:0.2s}
+.dot:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+
+.lb-table{width:100%}
+.lb-row{display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(255,255,255,0.8);border-radius:14px;margin-bottom:8px;border:1px solid rgba(99,102,241,0.15);animation:slideIn 0.3s ease both;box-shadow:0 2px 10px rgba(99,102,241,0.06)}
+.lb-row.rank1{border-color:rgba(217,119,6,0.5);background:rgba(251,191,36,0.1)}
+.lb-row.rank2{border-color:rgba(107,114,128,0.4)}
+.lb-row.rank3{border-color:rgba(120,53,15,0.4)}
+@keyframes slideIn{from{transform:translateX(-16px);opacity:0}to{transform:translateX(0);opacity:1}}
+.lb-rank{font-size:1.5rem;min-width:40px;text-align:center}
+.lb-name{flex:1;font-weight:800;font-size:1.1rem}
+.lb-score{font-weight:900;font-size:1.2rem;color:#6366f1}
+
+.live-lb{position:fixed;top:56px;right:0;bottom:0;width:240px;background:rgba(255,255,255,0.95);border-left:1px solid rgba(99,102,241,0.15);padding:14px;overflow-y:auto;z-index:90;transform:translateX(100%);transition:transform 0.3s;backdrop-filter:blur(16px);box-shadow:-4px 0 20px rgba(99,102,241,0.1)}
+.live-lb.open{transform:translateX(0)}
+.live-lb-title{font-size:0.9rem;font-weight:800;color:#6366f1;margin-bottom:10px}
+.lb-toggle{position:fixed;top:66px;right:14px;z-index:91;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;border-radius:8px;padding:7px 11px;cursor:pointer;font-weight:800;font-size:0.78rem;font-family:inherit}
+
+.podium-wrap{text-align:center;padding:20px 0 30px;width:100%;max-width:500px}
+.podium-title{font-size:2rem;font-weight:900;margin-bottom:6px;background:linear-gradient(135deg,#FFD700,#FF6B6B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.podium-sub{font-size:0.85rem;color:var(--text2);margin-bottom:30px}
+.podium-stage{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-bottom:28px;height:200px}
+.podium-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.podium-avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:6px;border:3px solid;animation:avatarPop 0.6s ease both}
+@keyframes avatarPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.podium-pname{font-size:0.75rem;font-weight:700;margin-bottom:5px;max-width:80px;word-break:break-word;line-height:1.2;text-align:center}
+.podium-pts{font-size:0.7rem;color:var(--text2);margin-bottom:5px}
+.podium-block{border-radius:12px 12px 0 0;width:90px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;animation:blockRise 0.7s ease both}
+@keyframes blockRise{from{height:0!important;opacity:0}to{opacity:1}}
+.podium-col.p1 .podium-avatar{border-color:var(--gold);background:rgba(255,215,0,0.15);animation-delay:0.1s}
+.podium-col.p2 .podium-avatar{border-color:var(--silver);background:rgba(192,192,192,0.12);animation-delay:0.25s}
+.podium-col.p3 .podium-avatar{border-color:var(--bronze);background:rgba(205,127,50,0.12);animation-delay:0.4s}
+.podium-col.p1 .podium-block{background:linear-gradient(160deg,#FFD700,#b8860b);height:120px;animation-delay:0.1s}
+.podium-col.p2 .podium-block{background:linear-gradient(160deg,#C0C0C0,#808080);height:90px;animation-delay:0.25s}
+.podium-col.p3 .podium-block{background:linear-gradient(160deg,#CD7F32,#8B4513);height:65px;animation-delay:0.4s}
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:200}
+.conf{position:absolute;width:8px;height:8px;border-radius:2px;animation:confettiFall linear both}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+#host-login-overlay{position:fixed;inset:0;background:rgba(99,102,241,0.1);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(16px)}
+#host-login-overlay .card{max-width:360px}
+
+.answered-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(46,213,115,0.12);border:1px solid rgba(46,213,115,0.25);border-radius:20px;padding:5px 12px;font-size:0.8rem;font-weight:700;color:var(--hara)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:rgba(255,255,255,0.97);border:1px solid rgba(99,102,241,0.2);padding:10px 22px;border-radius:12px;font-weight:700;font-size:0.88rem;transition:transform 0.3s;z-index:999;white-space:nowrap;backdrop-filter:blur(10px);color:var(--text);box-shadow:0 4px 20px rgba(99,102,241,0.15)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+.lb-game-title{font-size:1rem;font-weight:800;color:#6366f1;text-align:center;margin-bottom:4px}
+.lb-game-date{font-size:0.75rem;color:var(--text2);text-align:center;margin-bottom:18px}
+.lb-select{width:100%;max-width:400px;padding:11px 14px;background:rgba(255,255,255,0.9);border:1.5px solid rgba(99,102,241,0.25);border-radius:12px;color:var(--text);font-family:inherit;font-size:0.9rem;outline:none;margin-bottom:18px}
+
+.text-center{text-align:center}
+.small{font-size:0.8rem;color:var(--text2)}
+.row{display:flex;gap:8px;align-items:center}
+
+/* When player joins via link - hide host UI */
+.player-only-mode .menubar{display:none!important}
+.player-only-mode #screen-home,
+.player-only-mode #screen-my-games,
+.player-only-mode #screen-new-game,
+.player-only-mode #screen-leaderboard{display:none!important}
+.player-only-mode .app{height:100vh}
+@keyframes heartFly{0%{transform:translate(0,0) scale(0.5);opacity:1}60%{opacity:1}100%{transform:translate(var(--hx),var(--hy)) scale(1.2);opacity:0}}
+.import-progress{background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(236,72,153,0.08));border:1px solid rgba(99,102,241,0.3);border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:0.85rem;color:#6366f1;text-align:center;display:none;font-weight:700;animation:pulse 1.5s ease-in-out infinite}
+
+@media(max-width:420px){.opts-container{grid-template-columns:1fr}.dash-grid{grid-template-columns:1fr}.menubar{padding:0 8px}.menu-item span:not(.icon){display:none}}
+
+/* ===== CARTOON CHARACTERS ===== */
+.cartoon-char{display:inline-block;font-size:2.2rem;animation:charIdle 2s ease-in-out infinite}
+@keyframes charIdle{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.char-bounce{animation:charBounce 0.5s ease!important}
+@keyframes charBounce{0%,100%{transform:scale(1)}40%{transform:scale(1.4) rotate(15deg)}70%{transform:scale(0.9)}}
+
+/* ===== MID-GAME LEADERBOARD OVERLAY ===== */
+#lb-overlay{position:fixed;inset:0;background:rgba(100,100,200,0.15);z-index:400;display:none;align-items:center;justify-content:center;backdrop-filter:blur(12px)}
+#lb-overlay.show{display:flex}
+.lb-overlay-card{background:rgba(255,255,255,0.96);border:2px solid rgba(99,102,241,0.3);border-radius:24px;padding:28px 22px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;position:relative;animation:overlayPop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;box-shadow:0 20px 60px rgba(99,102,241,0.2)}
+@keyframes overlayPop{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}
+.lb-overlay-title{font-size:1.8rem;font-weight:900;text-align:center;margin-bottom:6px;background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lb-overlay-sub{font-size:1rem;color:var(--text2);text-align:center;margin-bottom:20px}
+
+.lb-ov-row{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;margin-bottom:10px;border:1px solid rgba(99,102,241,0.15);background:rgba(255,255,255,0.8);position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.34,1.3,0.64,1)}
+.lb-ov-row.rank1{border-color:rgba(217,119,6,0.4);background:rgba(251,191,36,0.1);box-shadow:0 0 20px rgba(251,191,36,0.15)}
+.lb-ov-row.rank2{border-color:rgba(107,114,128,0.35);background:rgba(243,244,246,0.8)}
+.lb-ov-row.rank3{border-color:rgba(120,53,15,0.3);background:rgba(254,243,199,0.5)}
+.lb-ov-char{font-size:2.4rem;flex-shrink:0;transition:transform 0.3s}
+.lb-ov-info{flex:1}
+.lb-ov-name{font-weight:900;font-size:1.2rem;color:var(--text)}
+.lb-ov-pts{font-size:1rem;color:var(--text2);font-weight:700}
+.lb-ov-rank{font-size:1.8rem;min-width:42px;text-align:center;font-weight:900}
+.lb-ov-change{font-size:1rem;font-weight:900;min-width:32px;text-align:right}
+.lb-ov-change.up{color:#2ED573}
+.lb-ov-change.down{color:#FF4757}
+.lb-ov-change.same{color:var(--text3)}
+
+/* Position moving animations */
+.pos-move-up{animation:moveUp 0.6s cubic-bezier(0.34,1.3,0.64,1)}
+@keyframes moveUp{0%{transform:translateY(60px);opacity:0.5}100%{transform:translateY(0);opacity:1}}
+.pos-move-down{animation:moveDown 0.6s cubic-bezier(0.34,1.3,0.64,1)}
+@keyframes moveDown{0%{transform:translateY(-60px);opacity:0.5}100%{transform:translateY(0);opacity:1}}
+
+/* ===== PLAYER RANK DISPLAY ===== */
+#player-rank-banner{display:none;text-align:center;padding:12px 0 6px;animation:fadeUp 0.4s ease}
+.rank-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(99,102,241,0.1);border:2px solid rgba(99,102,241,0.4);border-radius:24px;padding:10px 22px;font-size:1.2rem;font-weight:900;color:#6366f1}
+.rank-badge .my-char{font-size:1.8rem;animation:charIdle 2s ease-in-out infinite}
+
+/* Player wait screen character */
+.player-char-display{font-size:5rem;margin:16px 0;animation:charIdle 2s ease-in-out infinite}
+
+
+/* ===== HOME PAGE STYLES ===== */
+.home-big-title{font-family:'Rozha One','Baloo 2',sans-serif;font-size:3.6rem;font-weight:900;background:linear-gradient(135deg,#6366f1 0%,#ec4899 50%,#f59e0b 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.4;margin-bottom:12px;letter-spacing:0px;text-shadow:none;filter:drop-shadow(0 4px 16px rgba(99,102,241,0.18));padding:6px 0}
+.home-tagline{font-size:1.1rem;color:var(--text2);font-weight:600;margin-bottom:8px;font-family:'Hind','Noto Sans Devanagari',sans-serif;line-height:1.6}
+.home-title-wrap{background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);border-radius:24px;padding:24px 32px;border:1.5px solid rgba(99,102,241,0.15);box-shadow:0 8px 32px rgba(99,102,241,0.10)}
+.home-main-btn{width:auto!important;padding:18px 36px!important;font-size:1.2rem!important;font-family:'Hind','Noto Sans Devanagari',sans-serif!important;font-weight:800!important;border-radius:18px!important;line-height:1.5!important}
+
+/* ===== HUMMINGBIRD ===== */
+#hbird-wrap{position:fixed;z-index:200;pointer-events:auto;cursor:pointer;width:600px;height:600px;transition:left 0.9s cubic-bezier(0.4,0,0.2,1), top 0.9s cubic-bezier(0.4,0,0.2,1)}
+#hbird-wrap:hover #hbird-canvas{filter:drop-shadow(0 0 20px rgba(236,72,153,0.7)) drop-shadow(0 0 10px rgba(99,102,241,0.5))}
+#hbird-svg{width:600px;height:600px;display:block}
+.hbird-quote{position:fixed;z-index:199;background:rgba(255,255,255,0.97);border:2px solid rgba(99,102,241,0.4);border-radius:16px;padding:10px 18px;font-size:1rem;font-weight:700;color:#4c1d95;max-width:240px;text-align:center;backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(99,102,241,0.2);font-family:'Hind','Noto Sans Devanagari',sans-serif;line-height:1.5;pointer-events:none;transition:opacity 0.4s;opacity:0}
+
+</style>
+</head>
+<body>
+<div id="animated-bg"></div>
+<div class="app">
+
+<!-- MENU BAR -->
+<nav class="menubar">
+  <span class="menu-logo">🎯 क्विज़ दुनिया</span>
+  <button class="menu-item active" id="nav-home" onclick="navTo('home')"><span class="icon">🏠</span><span>होम</span></button>
+  <button class="menu-item" id="nav-new" onclick="navTo('new-game')"><span class="icon">➕</span><span>नया गेम</span></button>
+  <button class="menu-item" id="nav-games" onclick="navTo('my-games')"><span class="icon">🎮</span><span>मेरे गेम्स</span></button>
+  <button class="menu-item" id="nav-lb" onclick="navTo('leaderboard')"><span class="icon">🏆</span><span>लीडरबोर्ड</span></button>
+  <div class="menu-sep"></div>
+  <div class="menu-right">
+    <button class="music-btn" id="music-btn" onclick="toggleMusic()">🔇 Music</button>
+  </div>
+</nav>
+
+<!-- MID-GAME LEADERBOARD OVERLAY -->
+<div id="lb-overlay">
+  <div class="lb-overlay-card">
+    <div class="lb-overlay-title">📊 लाइव रैंकिंग!</div>
+    <div class="lb-overlay-sub" id="lb-overlay-sub">सवाल के बाद टॉप 5</div>
+    <div id="lb-overlay-rows"></div>
+    <div style="text-align:center;margin-top:18px">
+      <button class="btn btn-gold" style="max-width:240px" id="lb-overlay-next-btn">अगला सवाल →</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOST LOGIN OVERLAY -->
+<div id="host-login-overlay">
+  <div class="card" style="max-width:360px">
+    <div class="card-title">🔐 होस्ट लॉगिन</div>
+    <div id="host-game-label" style="font-size:0.95rem;color:var(--neela);font-weight:700;margin-bottom:12px;text-align:center"></div>
+    <div class="input-group">
+      <label class="input-label">होस्ट पासवर्ड</label>
+      <input class="input-field" id="host-pwd" type="password" placeholder="पासवर्ड डालें...">
+    </div>
+    <button class="btn btn-laal" onclick="verifyHost()">🎯 होस्ट बनें</button>
+    <button class="btn btn-gray mt8" onclick="closeHostLogin()">← वापस</button>
+    <div id="host-err" class="small text-center mt8" style="color:var(--laal);min-height:18px"></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div style="text-align:center;padding:32px 16px 16px;width:100%;max-width:700px;position:relative;z-index:2">
+    <div class="home-title-wrap">
+      <div class="home-big-title">🎯 क्विज़ दुनिया</div>
+      <div class="home-tagline">मज़ेदार क्विज़ बनाएं • दोस्तों के साथ खेलें • चैंपियन बनें!</div>
+    </div>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:28px 0 16px">
+      <button class="btn btn-gold home-main-btn" onclick="navTo('new-game')">➕ नया गेम बनाएं</button>
+      <button class="btn btn-neela home-main-btn" onclick="navTo('my-games')">🎮 मेरे गेम्स देखें</button>
+    </div>
+
+    <!-- FUNNY MEMES SECTION -->
+    <div id="meme-carousel" style="margin-top:20px;width:100%;max-width:460px;margin-left:auto;margin-right:auto">
+      <div class="meme-card" id="meme-display" style="background:rgba(255,255,255,0.92);border:2px solid rgba(99,102,241,0.2);border-radius:20px;padding:20px 24px;box-shadow:0 8px 32px rgba(99,102,241,0.12);backdrop-filter:blur(12px);cursor:pointer;transition:transform 0.2s;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px" onclick="nextMeme()" title="Click for next meme!">
+        <div id="meme-emoji" style="font-size:3rem">🤓</div>
+        <div id="meme-text" style="font-size:1.05rem;font-weight:700;color:#4c1d95;line-height:1.5;text-align:center"></div>
+        <div style="font-size:0.72rem;color:#9ca3af;margin-top:4px">👆 click for next meme</div>
+      </div>
+    </div>
+  </div>
+  <!-- HUMMINGBIRD (fixed, outside screen div flow) -->
+</div>
+<!-- HUMMINGBIRD GLOBAL -->
+<div id="hbird-wrap" title="हमिंगबर्ड! 🎵" onmouseenter="hbirdChirpSound()">
+  <canvas id="hbird-canvas" width="600" height="600"></canvas>
+</div>
+<div id="hbird-quote" class="hbird-quote"></div>
+
+<!-- MY GAMES SCREEN -->
+<div id="screen-my-games" class="screen">
+  <div style="width:100%;max-width:900px;padding-bottom:30px">
+    <div class="section-head">🎮 मेरे गेम्स</div>
+    <div class="dash-grid" id="games-grid">
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon">🎮</span>
+        <div class="empty-text" style="font-size:1.1rem">अभी कोई गेम नहीं है<br><span style="font-size:1rem;font-weight:400">नया गेम बनाकर शुरू करें!</span></div>
+        <button class="btn btn-gold" style="max-width:220px;margin:0 auto" onclick="navTo('new-game')">➕ नया गेम बनाएं</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEW / EDIT GAME -->
+<div id="screen-new-game" class="screen">
+  <div class="editor-wrap">
+    <div class="section-head" id="editor-title">➕ नया गेम बनाएं</div>
+
+    <!-- Word/Text Import Box -->
+    <div class="card mb12" style="background:linear-gradient(135deg,rgba(238,242,255,0.97) 0%,rgba(253,242,248,0.97) 50%,rgba(255,247,237,0.97) 100%);border:1.5px solid rgba(99,102,241,0.25);box-shadow:0 8px 32px rgba(99,102,241,0.13),0 2px 8px rgba(236,72,153,0.08)">
+      <div class="card-title" style="background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">📄 Word / Text से Import करें</div>
+      <div class="word-upload-box" onclick="document.getElementById('word-file-input').click()">
+        <div class="wu-icon">📝</div>
+        <div class="wu-text">Word (.docx) या Text (.txt) फ़ाइल यहाँ drop करें या click करें</div>
+        <div class="wu-hint">सभी सवाल automatically import होंगे → options सही से parse होंगे ✨</div>
+      </div>
+      <input type="file" id="word-file-input" accept=".txt,.docx,.doc" style="display:none" onchange="importWordFile(this)">
+      <div class="import-progress" id="import-progress">⏳ Import हो रहा है...</div>
+    </div>
+
+    <div class="card mb12" style="background:linear-gradient(135deg,rgba(240,255,248,0.97) 0%,rgba(236,253,245,0.97) 100%);border:1.5px solid rgba(5,150,105,0.2)">
+      <div class="card-title" style="background:linear-gradient(135deg,#059669,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">⚙️ गेम सेटिंग्स</div>
+      <div class="input-group">
+        <label class="input-label">गेम का नाम</label>
+        <input class="input-field" id="game-name" placeholder="जैसे: GK Quiz, Science Quiz...">
+      </div>
+      <div class="input-group">
+        <label class="input-label">🔐 होस्ट पासवर्ड <span style="font-size:0.75rem;font-weight:400;color:var(--text3)">(इस गेम को host करने के लिए)</span></label>
+        <input class="input-field" id="game-password" type="text" placeholder="अपना पासवर्ड सेट करें..." maxlength="30">
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">प्रति सवाल समय (सेकेंड)</span>
+        <input class="input-field num-input" type="number" id="setting-time" value="20" min="5" max="60">
+      </div>
+    </div>
+
+    <div class="card mb12" style="background:linear-gradient(135deg,rgba(240,245,255,0.97) 0%,rgba(245,240,255,0.97) 100%);border:1.5px solid rgba(99,102,241,0.2)">
+      <div class="card-title" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">❓ सवाल बनाएं <span class="small" style="font-weight:400;-webkit-text-fill-color:#8888aa">(अधिकतम 100)</span></div>
+      <div id="questions-list" class="scrollable"></div>
+      <button class="btn btn-gray mt8" onclick="addQuestion()">+ सवाल जोड़ें</button>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-gold" style="flex:1" onclick="saveGame()">💾 सेव करें</button>
+      <button class="btn btn-gray" style="flex:0 0 auto;width:auto;padding:14px 18px" onclick="navTo('home')">← वापस</button>
+    </div>
+    <div style="height:30px"></div>
+  </div>
+</div>
+
+<!-- HOST LOBBY -->
+<div id="screen-host-lobby" class="screen">
+  <div class="card" style="max-width:520px;width:100%">
+    <div class="card-title" style="justify-content:center;font-size:1.6rem">⏳ Players का इंतजार...</div>
+    <div class="pin-box">
+      <div class="pin-label">📌 JOIN PIN</div>
+      <div class="pin-number" id="lobby-pin">------</div>
+      <div class="pin-link" id="lobby-link" style="font-size:0.85rem;margin-top:8px;word-break:break-all"></div>
+    </div>
+
+    <!-- Live player count - big and prominent -->
+    <div id="players-count-box" style="background:linear-gradient(135deg,rgba(46,213,115,0.15),rgba(46,213,115,0.05));border:2px solid rgba(46,213,115,0.35);border-radius:14px;padding:14px 20px;text-align:center;margin:12px 0">
+      <div id="players-count" style="font-size:2rem;font-weight:900;color:#2ED573">0 players जुड़े हैं</div>
+      <div style="font-size:1rem;color:var(--text2);margin-top:4px">नीचे नाम दिख रहे हैं ↓</div>
+    </div>
+
+    <!-- Players list with names and chars - scrollable -->
+    <div style="background:var(--card2);border-radius:14px;padding:14px;margin-bottom:14px;min-height:80px;max-height:260px;overflow-y:auto">
+      <div class="players-grid" id="players-grid" style="max-height:none"></div>
+      <div id="players-empty-hint" style="text-align:center;color:var(--text3);font-size:1rem;padding:20px 0">अभी कोई नहीं जुड़ा... link share करें!</div>
+    </div>
+
+    <div class="divider"></div>
+    <button class="btn btn-gold" onclick="startGame()" style="font-size:1.3rem;padding:20px">▶ गेम शुरू करें</button>
+    <button class="btn btn-gray mt8" onclick="cancelGame()">✕ रद्द करें</button>
+  </div>
+</div>
+
+<!-- HOST QUESTION -->
+<div id="screen-host-question" class="screen" style="padding:12px">
+  <button class="lb-toggle" onclick="toggleLB()">📊</button>
+  <div class="live-lb" id="live-lb">
+    <div class="live-lb-title">📊 लाइव स्कोर</div>
+    <div id="live-lb-rows"></div>
+  </div>
+  <div style="width:100%">
+    <div class="game-header">
+      <div class="q-counter" id="host-q-counter">सवाल 1/10</div>
+      <div class="timer-ring">
+        <svg class="timer-svg" viewBox="0 0 64 64"><circle class="timer-track" cx="32" cy="32" r="27"/><circle class="timer-prog" id="host-timer-c" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg>
+        <div class="timer-txt" id="host-timer-t">20</div>
+      </div>
+      <div id="host-answered" class="answered-chip">✓ 0 जवाब</div>
+    </div>
+    <div class="question-card">
+      <div class="q-text" id="host-q-text"></div>
+      <div class="q-media-display" id="host-q-media"></div>
+    </div>
+    <div class="opts-container" id="host-opts"></div>
+    <div style="text-align:center;margin-top:18px">
+      <button class="btn btn-gold" onclick="nextQuestion()" id="host-next-btn" style="max-width:280px;display:none">अगला सवाल →</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOIN -->
+<div id="screen-join" class="screen">
+  <div class="card" style="max-width:420px;width:100%">
+    <div class="card-title">📱 गेम जॉइन करें</div>
+    <div class="input-group">
+      <label class="input-label">आपका नाम</label>
+      <input class="input-field" id="join-name" type="text" placeholder="अपना नाम लिखें..." maxlength="20">
+    </div>
+    <div class="input-group">
+      <label class="input-label">6-अंक PIN</label>
+      <input class="input-field" id="join-pin" type="number" placeholder="PIN डालें...">
+    </div>
+    <button class="btn btn-neela" onclick="joinGame()">🚀 जॉइन करें</button>
+    <button class="btn btn-gray mt8" id="join-back-btn" onclick="navTo('home')">← वापस</button>
+    <div id="join-status" class="small text-center mt8" style="color:var(--laal);min-height:18px"></div>
+  </div>
+</div>
+
+<!-- PLAYER WAIT -->
+<div id="screen-player-wait" class="screen">
+  <div class="card text-center" style="max-width:380px">
+    <div class="card-title" style="justify-content:center">✅ जुड़ गए!</div>
+    <div id="pw-name" style="font-size:1.5rem;font-weight:900;margin:10px 0;color:var(--gold)"></div>
+    <div class="player-char-display" id="pw-char">🦊</div>
+    <div class="waiting-anim"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <div class="small">होस्ट के शुरू करने का इंतजार करें...</div>
+    <div class="small mt8" id="pw-game" style="color:var(--gold);font-weight:700"></div>
+  </div>
+</div>
+
+<!-- PLAYER QUESTION -->
+<div id="screen-player-question" class="screen" style="padding:12px">
+  <div id="player-rank-banner">
+    <div class="rank-badge"><span class="my-char" id="player-my-char">🦊</span><span id="player-rank-text">आपकी रैंक: --</span></div>
+  </div>
+  <div style="width:100%">
+    <div class="game-header">
+      <div class="q-counter" id="player-q-counter">सवाल 1</div>
+      <div class="timer-ring">
+        <svg class="timer-svg" viewBox="0 0 64 64"><circle class="timer-track" cx="32" cy="32" r="27"/><circle class="timer-prog" id="player-timer-c" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg>
+        <div class="timer-txt" id="player-timer-t">20</div>
+      </div>
+      <div class="score-disp" id="player-score">0 pts</div>
+    </div>
+    <div class="question-card">
+      <div class="q-text" id="player-q-text"></div>
+      <div class="q-media-display" id="player-q-media"></div>
+    </div>
+    <div class="opts-container" id="player-opts"></div>
+    <div class="answer-result" id="player-answer-result"></div>
+  </div>
+</div>
+
+<!-- PODIUM -->
+<div id="screen-podium" class="screen">
+  <div class="podium-wrap">
+    <div class="podium-title">🏆 गेम खत्म!</div>
+    <div class="podium-sub" id="podium-game-name"></div>
+    <div class="podium-stage" id="podium-stage"></div>
+    <div class="lb-table" id="podium-lb"></div>
+    <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center">
+      <button class="btn btn-gold btn-sm" onclick="playAgain()">🔄 फिर खेलें</button>
+      <button class="btn btn-gray btn-sm" onclick="navTo('home')">🏠 होम</button>
+    </div>
+  </div>
+  <div class="confetti-wrap" id="confetti-wrap"></div>
+</div>
+
+<!-- LEADERBOARD -->
+<div id="screen-leaderboard" class="screen">
+  <div style="width:100%;max-width:520px">
+    <div class="section-head">🏆 लीडरबोर्ड</div>
+    <select class="lb-select" id="lb-select" onchange="showLB(this.value)">
+      <option value="">— गेम चुनें —</option>
+    </select>
+    <div id="lb-content"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div><!-- end .app -->
+
+<audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<!-- Hidden file inputs -->
+<input type="file" id="img-upload-input" accept="image/*" style="display:none">
+<input type="file" id="audio-upload-input" accept="audio/*" style="display:none">
+<input type="file" id="video-upload-input" accept="video/*" style="display:none">
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getDatabase, ref, set, get, onValue, push, update, off } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+const FC = {
+  apiKey:"AIzaSyCKMDowco9IAEKJ5-NgBXwZd6zoMTIkSIE",
+  authDomain:"quiz-duniya-efd5c.firebaseapp.com",
+  databaseURL:"https://quiz-duniya-efd5c-default-rtdb.firebaseio.com",
+  projectId:"quiz-duniya-efd5c",
+  storageBucket:"quiz-duniya-efd5c.firebasestorage.app",
+  messagingSenderId:"371461737085",
+  appId:"1:371461737085:web:e5967890889c8d1276bf14"
+};
+const db = getDatabase(initializeApp(FC));
+
+const STORAGE_KEY = "qduniya_games";
+const LB_KEY = "qduniya_lb";
+
+let games = {}, leaderboards = {};
+let editingGameId = null, hostGameId = null;
+let gameRef=null, playersRef=null, gamePin=null;
+let isHost=false, playerName='', playerId=null;
+let questions=[], currentQIndex=0, timerInterval=null, timerSeconds=20;
+let playerScore=0, playerAnswered=false, playerData={};
+let liveLBOpen=false, gameListener=null, answersListener=null;
+let musicPlaying=false;
+let currentMediaTarget=null; // which q-row is getting media
+
+// ===== CARTOON CHARACTERS =====
+const CHARS=['🦊','🐼','🦁','🐯','🦄','🐻','🐸','🐨','🦋','🐙','🦖','🦕','🐲','🦅','🦜','🐺','🦝','🐗','🦊','🐧','🦩','🦚','🦓','🐘','🦒'];
+const playerChars={}; // playerId -> char
+let myChar='🦊';
+let prevRanks={}; // playerId -> previous rank for animation
+
+function getOrAssignChar(pid,pname){
+  if(playerChars[pid])return playerChars[pid];
+  // Deterministic based on name hash
+  let hash=0;for(let c of (pname||''))hash=(hash*31+c.charCodeAt(0))%CHARS.length;
+  playerChars[pid]=CHARS[hash];
+  return playerChars[pid];
+}
+
+// ===== FUNNY MEMES =====
+const MEMES = [
+  {e:'🤓', t:'क्विज़ देने से पहले:\n"मैं तो सब जानता हूँ!"\nक्विज़ के बाद:\n"अरे... पता था बस याद नहीं आया 😅"'},
+  {e:'😭', t:'जब २ सेकंड में टाइमर खत्म हो जाए\nऔर जवाब बिल्कुल सही था मेरा:\n"धोखा! बेईमानी! साज़िश! 🤬"'},
+  {e:'🧠', t:'मेरा दिमाग क्विज़ से पहले:\n"हाँ सब याद है!"\nमेरा दिमाग क्विज़ के दौरान:\n"सर्वर डाउन है, बाद में आना 💀"'},
+  {e:'💀', t:'"जीके क्विज़ तो बहुत आसान होगा यार"\n*पहला सवाल देखते ही*\n"भगवान मुझे उठा लो अभी 💀"'},
+  {e:'🎓', t:'स्कूल में:\n"सर ये कब काम आएगा?"\nक्विज़ में:\n"काश स्कूल में ध्यान दिया होता 😭"'},
+  {e:'🏆', t:'जब गलती से सही जवाब दे दो:\n"हाँ भाई, पहले से पता था!\nबस confirm कर रहा था 😎"'},
+  {e:'📶', t:'क्विज़ के टाइम इंटरनेट:\n"मैं तो यहाँ हूँ भाई\nबस १ kbps पर हूँ 😂"'},
+  {e:'🤡', t:'१० में से २ सही:\n"चलेगा यार, ८०% तो गलत थे\nयानी २०% सही था!\nपॉज़िटिविटी ज़रूरी है 🌈"'},
+  {e:'😤', t:'गलत जवाब के बाद:\n"ये सवाल ही गलत था!\nमेरा जवाब तो और भी सही था 😤"'},
+  {e:'🐦', t:'हमिंगबर्ड ने देखे इतने गलत जवाब:\n"अरे बाप रे..."\nहमिंगबर्ड अब:\n"बेहोश... कोई पानी लाओ 💧"'},
+  {e:'🔥', t:'"आखिरी सवाल तो पक्का पता था!"\n*वही गलत होता है*\n"आज का दिन ही खराब था 🙃"'},
+  {e:'😴', t:'क्विज़ शुरू होने से पहले:\n"भाई नींद आ रही है"\nस्कोर आने के बाद:\n"नींद ही आई नहीं होती\nतो ठीक रहता 😭"'},
+  {e:'🫠', t:'जब ऑप्शन A, B, C, D\nसब एक जैसे लगें:\n"भगवान, आज तू ही बता\nकौन सा सही है 🙏"'},
+  {e:'🎯', t:'पहले सवाल में:\n"आसान है, देखते हैं!"\nदसवें सवाल में:\n"कोई वकील है क्या यहाँ?\nमुझे बाहर जाना है 🚪"'},
+  {e:'📚', t:'रात को पढ़ाई:\n"कल क्विज़ है, थोड़ा पढ़ लूँ"\n*YouTube खोल लेते हैं*\n"बस एक वीडियो..."\n*सुबह हो जाती है* 💀"'},
+];
+let currentMeme = Math.floor(Math.random()*MEMES.length);
+function showMeme(idx){
+  const m = MEMES[idx];
+  document.getElementById('meme-emoji').textContent = m.e;
+  document.getElementById('meme-text').textContent = m.t;
+}
+window.nextMeme = function(){
+  const card = document.getElementById('meme-display');
+  card.style.transform='scale(0.95)';
+  setTimeout(()=>{
+    currentMeme=(currentMeme+1)%MEMES.length;
+    showMeme(currentMeme);
+    card.style.transform='scale(1)';
+  },150);
+};
+showMeme(currentMeme);
+// Auto cycle memes every 8s
+setInterval(()=>{ if(document.getElementById('screen-home').classList.contains('active')) window.nextMeme(); }, 8000);
+
+// ===== IMAGE COMPRESSION TO 40KB PNG =====
+function compressImageTo40KB(file, callback) {
+  const img = new Image();
+  const url = URL.createObjectURL(file);
+  img.onload = function() {
+    URL.revokeObjectURL(url);
+    const targetBytes = 40 * 1024; // 40KB
+    // Try progressively smaller sizes
+    const tryCompress = (scale) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataURL = canvas.toDataURL('image/png');
+      const bytes = Math.round((dataURL.length - 22) * 3 / 4);
+      if(bytes <= targetBytes || scale < 0.05) {
+        callback(dataURL, bytes);
+      } else {
+        tryCompress(scale * 0.75);
+      }
+    };
+    tryCompress(1.0);
+  };
+  img.src = url;
+}
+
+// ===== AUDIO COMPRESSION (Web Audio API resample to low bitrate) =====
+async function compressAudio(file) {
+  try {
+    const arrayBuffer = await file.arrayBuffer();
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const decoded = await audioCtx.decodeAudioData(arrayBuffer);
+    // Resample to 22050Hz mono for small size
+    const targetSR = 22050;
+    const ratio = targetSR / decoded.sampleRate;
+    const newLen = Math.floor(decoded.length * ratio);
+    const offCtx = new OfflineAudioContext(1, newLen, targetSR);
+    const src = offCtx.createBufferSource();
+    src.buffer = decoded;
+    src.connect(offCtx.destination);
+    src.start(0);
+    const rendered = await offCtx.startRendering();
+    // Encode as WAV (PCM 16-bit)
+    const pcm = rendered.getChannelData(0);
+    const wavBuffer = new ArrayBuffer(44 + pcm.length * 2);
+    const view = new DataView(wavBuffer);
+    const writeStr = (o,s) => { for(let i=0;i<s.length;i++) view.setUint8(o+i, s.charCodeAt(i)); };
+    writeStr(0,'RIFF'); view.setUint32(4, 36+pcm.length*2, true);
+    writeStr(8,'WAVE'); writeStr(12,'fmt ');
+    view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,1,true);
+    view.setUint32(24,targetSR,true); view.setUint32(28,targetSR*2,true);
+    view.setUint16(32,2,true); view.setUint16(34,16,true);
+    writeStr(36,'data'); view.setUint32(40,pcm.length*2,true);
+    for(let i=0;i<pcm.length;i++){
+      let s=Math.max(-1,Math.min(1,pcm[i]));
+      view.setInt16(44+i*2, s<0?s*0x8000:s*0x7FFF, true);
+    }
+    const blob = new Blob([wavBuffer], {type:'audio/wav'});
+    return new Promise(res=>{ const r=new FileReader(); r.onload=e=>res(e.target.result); r.readAsDataURL(blob); });
+  } catch(e) {
+    // Fallback: just read as-is
+    return new Promise(res=>{ const r=new FileReader(); r.onload=e=>res(e.target.result); r.readAsDataURL(file); });
+  }
+}
+
+// ===== VIDEO COMPRESSION (canvas frame sampling) =====
+async function compressVideo(file) {
+  // For video: we can't truly re-encode in browser without heavy libs
+  // So we limit to original file but warn about size, or use lower quality blob
+  return new Promise(res=>{ const r=new FileReader(); r.onload=e=>res(e.target.result); r.readAsDataURL(file); });
+}
+
+
+function loadData(){
+  try{games=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');}catch(e){games={};}
+  try{leaderboards=JSON.parse(localStorage.getItem(LB_KEY)||'{}');}catch(e){leaderboards={};}
+}
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(games));}
+function saveLB(){localStorage.setItem(LB_KEY,JSON.stringify(leaderboards));}
+
+// ===== MUSIC =====
+window.toggleMusic=()=>{
+  const a=document.getElementById('bg-music'),b=document.getElementById('music-btn');
+  if(musicPlaying){a.pause();b.textContent='🔇 Music';musicPlaying=false;}
+  else{a.volume=0.25;a.play().catch(()=>{});b.textContent='🎵 Music';musicPlaying=true;}
+};
+document.addEventListener('click',()=>{
+  if(!musicPlaying){const a=document.getElementById('bg-music');a.volume=0.25;a.play().then(()=>{musicPlaying=true;document.getElementById('music-btn').textContent='🎵 Music';}).catch(()=>{});}
+},{once:true});
+
+// ===== TOAST =====
+window.toast=(msg,dur=2500)=>{const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);};
+
+// ===== NAVIGATION =====
+window.navTo=(screen)=>{
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.menu-item').forEach(m=>m.classList.remove('active'));
+  document.getElementById('screen-'+screen).classList.add('active');
+  const navMap={'home':'nav-home','new-game':'nav-new','leaderboard':'nav-lb','my-games':'nav-games'};
+  if(navMap[screen])document.getElementById(navMap[screen]).classList.add('active');
+  if(screen==='home'){updatePuppyMood('happy');const pw=document.getElementById('puppy-wrap');if(pw)pw.style.display='flex';}
+  else{const pw=document.getElementById('puppy-wrap');if(pw)pw.style.display='none';}
+  if(screen==='my-games')renderDashboard();
+  if(screen==='leaderboard')renderLBScreen();
+  if(screen==='new-game'&&!editingGameId){
+    document.getElementById('editor-title').textContent='➕ नया गेम बनाएं';
+    document.getElementById('questions-list').innerHTML='';
+    document.getElementById('game-name').value='';
+    document.getElementById('game-password').value='';
+    document.getElementById('setting-time').value='20';
+    addQuestion();
+  }
+};
+function showScreen(s){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+s).classList.add('active');
+}
+
+// ===== DASHBOARD =====
+function renderDashboard(){
+  loadData();
+  const grid=document.getElementById('games-grid');
+  const empty=document.getElementById('empty-state');
+  const list=Object.values(games).sort((a,b)=>b.createdAt-a.createdAt);
+  if(!list.length){empty.style.display='block';grid.innerHTML='';grid.appendChild(empty);return;}
+  empty.style.display='none';
+  grid.innerHTML='';
+  list.forEach(g=>{
+    const lb=leaderboards[g.id]||[];
+    const div=document.createElement('div');
+    div.className='game-card';
+    div.innerHTML=`
+      <div class="game-card-name">🎮 ${g.name}</div>
+      <div class="game-card-meta">
+        <span>❓ ${g.questions.length} सवाल</span>
+        <span>⏱ ${g.time}s/सवाल</span>
+        <span>📅 ${new Date(g.createdAt).toLocaleDateString('hi-IN')}</span>
+        ${lb.length?`<span class="badge badge-gold">🏆 ${lb.length} बार खेला</span>`:''}
+      </div>
+      <div class="game-card-actions">
+        <button class="btn btn-gold btn-sm" onclick="hostGame('${g.id}')">▶ खेलें</button>
+        <button class="btn btn-neela btn-sm" onclick="editGame('${g.id}')">✏️ Edit</button>
+        <button class="btn btn-gray btn-sm" onclick="viewGameLB('${g.id}')">🏆 LB</button>
+        <button class="btn btn-gray btn-sm" style="color:var(--laal)" onclick="deleteGame('${g.id}')">🗑</button>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+window.deleteGame=(id)=>{if(!confirm('इस गेम को हटाएं?'))return;delete games[id];saveData();renderDashboard();toast('🗑 गेम हटा दिया');renderDashboard();};
+
+// ===== EDITOR =====
+window.editGame=(id)=>{
+  loadData();editingGameId=id;const g=games[id];
+  document.getElementById('editor-title').textContent='✏️ गेम Edit करें';
+  document.getElementById('game-name').value=g.name;
+  document.getElementById('game-password').value=g.password||'';
+  document.getElementById('setting-time').value=g.time;
+  const list=document.getElementById('questions-list');list.innerHTML='';
+  g.questions.forEach((q,i)=>addQuestionWithData(q,i+1));
+  navTo('new-game');
+};
+
+window.addQuestion=()=>addQuestionWithData(null,document.getElementById('questions-list').children.length+1);
+
+function addQuestionWithData(q,idx){
+  const list=document.getElementById('questions-list');
+  if(list.children.length>=100){toast('अधिकतम 100 सवाल!');return;}
+  const div=document.createElement('div');
+  div.className='q-row';
+  const mediaHTML = q&&q.media ? buildMediaPreviewHTML(q.media) : '';
+  div.innerHTML=`
+    <div class="q-num">${idx}</div>
+    <div class="q-content">
+      <textarea class="q-input" placeholder="सवाल लिखें..." rows="2">${q?q.q:''}</textarea>
+      <div class="media-upload-row">
+        <button class="media-btn img-btn" onclick="triggerMediaUpload(this,'image')">🖼️ Image</button>
+        <button class="media-btn audio-btn" onclick="triggerMediaUpload(this,'audio')">🎵 Audio</button>
+        <button class="media-btn video-btn" onclick="triggerMediaUpload(this,'video')">🎥 Video</button>
+      </div>
+      <div class="media-preview">${mediaHTML}</div>
+      <div class="opts-grid">
+        <input class="opt-inp a" placeholder="🔴 विकल्प A" value="${q?q.a[0]:''}">
+        <input class="opt-inp b" placeholder="🔵 विकल्प B" value="${q?q.a[1]:''}">
+        <input class="opt-inp c" placeholder="🟢 विकल्प C" value="${q?q.a[2]:''}">
+        <input class="opt-inp d" placeholder="🟡 विकल्प D" value="${q?q.a[3]:''}">
+      </div>
+      <select class="correct-sel">
+        <option value="0" ${q&&q.correct===0?'selected':''}>✅ सही: A (लाल)</option>
+        <option value="1" ${q&&q.correct===1?'selected':''}>✅ सही: B (नीला)</option>
+        <option value="2" ${q&&q.correct===2?'selected':''}>✅ सही: C (हरा)</option>
+        <option value="3" ${q&&q.correct===3?'selected':''}>✅ सही: D (पीला)</option>
+      </select>
+      <button class="del-btn" onclick="this.closest('.q-row').remove();renum()">🗑 हटाएं</button>
+    </div>`;
+  // Store media data in the row
+  if(q&&q.media) div.dataset.media = JSON.stringify(q.media);
+  list.appendChild(div);
+  if(!q)div.scrollIntoView({behavior:'smooth'});
+}
+
+function buildMediaPreviewHTML(media){
+  if(!media||!media.data) return '';
+  if(media.type==='image') return `<img src="${media.data}" alt=""><button class="remove-media" onclick="removeMedia(this)">✕</button>`;
+  if(media.type==='audio') return `<audio controls src="${media.data}"></audio><button class="remove-media" style="position:relative;display:block;margin-top:4px" onclick="removeMedia(this)">✕ Audio हटाएं</button>`;
+  if(media.type==='video') return `<video controls src="${media.data}" style="max-height:160px"></video><button class="remove-media" onclick="removeMedia(this)">✕</button>`;
+  return '';
+}
+
+window.removeMedia=(btn)=>{
+  const row=btn.closest('.q-row');
+  row.querySelector('.media-preview').innerHTML='';
+  delete row.dataset.media;
+};
+
+window.renum=()=>document.querySelectorAll('.q-num').forEach((el,i)=>el.textContent=i+1);
+
+// ===== MEDIA UPLOAD =====
+window.triggerMediaUpload=(btn,type)=>{
+  currentMediaTarget=btn.closest('.q-row');
+  if(type==='image'){
+    document.getElementById('img-upload-input').value='';
+    document.getElementById('img-upload-input').click();
+  } else if(type==='audio'){
+    document.getElementById('audio-upload-input').value='';
+    document.getElementById('audio-upload-input').click();
+  } else {
+    document.getElementById('video-upload-input').value='';
+    document.getElementById('video-upload-input').click();
+  }
+};
+
+function setupMediaInputs(){
+  document.getElementById('img-upload-input').onchange=function(){
+    if(!this.files[0])return;
+    const file=this.files[0];
+    toast('⏳ Image compress हो रही है... 40KB PNG बन रही है');
+    compressImageTo40KB(file, (dataURL, bytes) => {
+      const kb = Math.round(bytes/1024);
+      const media={type:'image',data:dataURL};
+      setMediaOnRow(currentMediaTarget,media);
+      toast(`✅ Image जोड़ी! Size: ~${kb}KB PNG`);
+    });
+  };
+  document.getElementById('audio-upload-input').onchange=async function(){
+    if(!this.files[0])return;
+    const file=this.files[0];
+    toast('⏳ Audio compress हो रही है... 22kHz mono में convert हो रहा है', 4000);
+    const data = await compressAudio(file);
+    const media={type:'audio',data};
+    setMediaOnRow(currentMediaTarget,media);
+    toast('✅ Audio जोड़ी गई! (compressed)');
+  };
+  document.getElementById('video-upload-input').onchange=async function(){
+    if(!this.files[0])return;
+    const file=this.files[0];
+    const sizeMB = (file.size/(1024*1024)).toFixed(1);
+    if(file.size>50*1024*1024){toast('❌ Video 50MB से छोटी होनी चाहिए');return;}
+    toast(`⏳ Video load हो रही है... (${sizeMB}MB)`, 5000);
+    const data = await compressVideo(file);
+    const media={type:'video',data};
+    setMediaOnRow(currentMediaTarget,media);
+    toast(`✅ Video जोड़ी गई! (${sizeMB}MB)`);
+  };
+}
+
+function setMediaOnRow(row,media){
+  if(!row)return;
+  row.dataset.media=JSON.stringify(media);
+  row.querySelector('.media-preview').innerHTML=buildMediaPreviewHTML(media);
+  toast('✅ Media जोड़ी गई!');
+}
+
+// ===== WORD / TEXT IMPORT =====
+window.importWordFile=async(input)=>{
+  const file=input.files[0];if(!file)return;
+  const prog=document.getElementById('import-progress');
+  prog.style.display='block';prog.textContent='⏳ फ़ाइल पढ़ी जा रही है...';
+  try{
+    let text='';
+    if(file.name.endsWith('.txt')){
+      text=await file.text();
+    } else {
+      prog.textContent='⏳ Word फ़ाइल process हो रही है...';
+      const arrayBuffer=await file.arrayBuffer();
+      const mammoth=await loadMammoth();
+      const result=await mammoth.extractRawText({arrayBuffer});
+      text=result.value;
+    }
+
+    // ---- Smart parsing: detect Q+options blocks ----
+    // Supports formats:
+    // Q: question text
+    // A) / A. / a) / a. / (A) / 1. option ...
+    // Ans: / Answer: / Correct: / उत्तर: to detect correct answer
+    const parsedQuestions = parseQuestionsFromText(text);
+
+    if(!parsedQuestions.length){prog.style.display='none';toast('❌ कोई सवाल नहीं मिला');return;}
+    prog.textContent=`✅ ${parsedQuestions.length} सवाल मिले — import हो रहे हैं...`;
+    const list=document.getElementById('questions-list');
+    // Clear any existing blank/placeholder questions before import
+    list.innerHTML='';
+    let added=0;
+    parsedQuestions.slice(0,50).forEach(q=>{
+      if(list.children.length>=100)return;
+      const idx=list.children.length+1;
+      addQuestionWithData(q,idx);
+      added++;
+    });
+    prog.textContent=`✅ ${added} सवाल import हुए!`;
+    toast(`✅ ${added} सवाल import हुए!`);
+    setTimeout(()=>prog.style.display='none',4000);
+  } catch(e){
+    prog.style.display='none';
+    toast('❌ Import नहीं हो सका: '+e.message);
+  }
+  input.value='';
+};
+
+function parseQuestionsFromText(text){
+  // ====== PRE-PROCESS ======
+  // 1. Convert bullet-point options (- option text) to lettered options
+  // 2. Split inline options that got merged: "textB. more" or "(B) more"
+  // Non-breaking spaces first, then process
+  let processed = text
+    .replace(/\xa0/g, ' ')
+    .replace(/\*\*/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    // Split "textB. option" inline — uppercase letter+dot after non-dot char
+    // Covers: "मीB. 100" "मातरंदB. तरुण" etc.
+    .replace(/([^\n.])([ABCD])\.\s/g, '$1\n$2. ')
+    // Split "(a) text" inline — bracket style any case, handles "(a)text" and "(a) text"
+    .replace(/\(([abcdABCD])\)\s*/g, '\n($1) ')
+    // Split "text a) option" — paren-only style
+    .replace(/([^\n(])\s+([abcdABCD])\)\s+/g, '$1\n$2) ')
+    .replace(/\n{3,}/g, '\n\n');
+
+  const rawLines = processed.split('\n').map(l=>l.trim()).filter(l=>l.length>0);
+
+  // ====== PATTERNS ======
+  // Option: (A) / A. / a. / A) / a) / - text (bullet, used as fallback)
+  const optLettered = /^[\(\s]*([aAbBcCdD]|[1234])\s*[\)\.\s]\s*(.+)/;
+  // Bullet option: starts with "- " and is NOT a question (short, no "?")
+  const optBullet   = /^[-–•]\s+(.+)/;
+  // Answer marker
+  const ansPat      = /^(ans|answer|correct|उत्तर|सही जवाब|सही उत्तर)\s*[\s:\-\.]+\s*([aAbBcCdD1-4])/i;
+  // Question number: "1." "Q1." "Q." "प्र." or "- **bold question**"
+  const qNumPat     = /^(Q\.?\s*\d*|प्र\.?\s*\d*|\d+[\.\)]\s|[-–•]\s+)/i;
+
+  const isOptionLine = (l) => optLettered.test(l) || ansPat.test(l);
+
+  // ====== BUILD STRUCTURED LINES ======
+  // Convert bullet-list questions (starting with "- " before options arrive) 
+  const lines = [];
+  for(let i=0;i<rawLines.length;i++){
+    const l=rawLines[i];
+    // If line starts with "- " check: is next line an option? If yes, this is a question
+    const bulletMatch = l.match(/^[-–•]\s+(.+)/);
+    if(bulletMatch){
+      // Peek at next non-empty line
+      const nextL = rawLines.slice(i+1).find(x=>x.length>2)||'';
+      if(optLettered.test(nextL) || optBullet.test(nextL)){
+        // It's a question, strip the bullet
+        lines.push(bulletMatch[1].trim());
+        continue;
+      }
+      // Could be a bullet option — keep as-is
+    }
+    lines.push(l);
+  }
+
+  // ====== PARSE ======
+  const results = [];
+  let i=0;
+  while(i<lines.length){
+    const line=lines[i];
+    if(line.length<4){i++;continue;}
+
+    // Skip pure option or answer lines at top level
+    if(isOptionLine(line)){i++;continue;}
+
+    // Clean question text
+    const cleanQ = line
+      .replace(/^(Q\.?\s*\d+[\.\)\s:]*|Q[\.\s:]+|\d+[\.\)]\s+|प्र\.?\s*\d*[\.\)\s:]*)/i,'')
+      .trim();
+    if(cleanQ.length<4){i++;continue;}
+
+    const opts=['','','',''];
+    let correct=0, optCount=0;
+    let j=i+1;
+
+    // Detect option style by peeking ahead
+    const nextLines = lines.slice(j, j+5);
+    const usesBullets = !nextLines.some(l=>optLettered.test(l)) && nextLines.some(l=>optBullet.test(l));
+
+    // Plain-text options: no prefix, just the answer text (e.g. "5", "75", "रौलेट सत्यैग्रह")
+    const qStartPat = /^\d+[\.\.)]\s/;
+    const isPlainOpt = (l) => l.length>0 && l.length<120 && !optLettered.test(l) && !optBullet.test(l) && !qStartPat.test(l) && !ansPat.test(l);
+    const plainCands = nextLines.filter(l=>l.length>0).slice(0,4);
+    const usesPlain = !nextLines.some(l=>optLettered.test(l)) && !nextLines.some(l=>optBullet.test(l)) && plainCands.length>=2 && plainCands.every(isPlainOpt);
+
+    while(j<lines.length && optCount<4){
+      const ol=lines[j].trim();
+      if(!ol){j++;continue;}
+
+      // Answer marker
+      const ansMatch=ol.match(ansPat);
+      if(ansMatch){
+        const letter=ansMatch[2].toUpperCase();
+        correct=['A','1'].includes(letter)?0:['B','2'].includes(letter)?1:['C','3'].includes(letter)?2:3;
+        j++;continue;
+      }
+
+      // Lettered option
+      const optMatch=ol.match(optLettered);
+      if(optMatch){
+        opts[optCount]=optMatch[2].trim();
+        optCount++;j++;continue;
+      }
+
+      // Bullet option (only if this question block uses bullets)
+      if(usesBullets){
+        const bMatch=ol.match(optBullet);
+        if(bMatch){
+          opts[optCount]=bMatch[1].trim();
+          optCount++;j++;continue;
+        }
+      }
+
+      // Plain-text options: no letter prefix at all
+      if(usesPlain && isPlainOpt(ol)){
+        opts[optCount]=ol;
+        optCount++;j++;continue;
+      }
+
+      // Stop: new question or unrelated line
+      break;
+    }
+
+    results.push({
+      q: cleanQ,
+      a: [opts[0]||'विकल्प A', opts[1]||'विकल्प B', opts[2]||'विकल्प C', opts[3]||'विकल्प D'],
+      correct,
+      media: null
+    });
+    i=j;
+  }
+
+  // Fallback
+  if(!results.length){
+    lines.filter(l=>l.length>5&&!isOptionLine(l)).forEach(line=>{
+      const qText=line.replace(/^(Q\.?\s*\d+[\.\)\s:]*|\d+[\.\)]\s+)/i,'').trim();
+      if(qText.length>4)
+        results.push({q:qText,a:['विकल्प A','विकल्प B','विकल्प C','विकल्प D'],correct:0,media:null});
+    });
+  }
+  return results;
+}
+
+async function loadMammoth(){
+  return new Promise((resolve,reject)=>{
+    if(window.mammoth){resolve(window.mammoth);return;}
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js';
+    s.onload=()=>resolve(window.mammoth);
+    s.onerror=()=>reject(new Error('Mammoth load failed'));
+    document.head.appendChild(s);
+  });
+}
+
+// ===== COLLECT QUESTIONS =====
+function collectQuestions(){
+  const qs=[];
+  document.querySelectorAll('.q-row').forEach(row=>{
+    const q=row.querySelector('.q-input').value.trim();
+    const opts=row.querySelectorAll('.opt-inp');
+    const a=[opts[0].value.trim(),opts[1].value.trim(),opts[2].value.trim(),opts[3].value.trim()];
+    const correct=parseInt(row.querySelector('.correct-sel').value);
+    let media=null;
+    if(row.dataset.media){try{media=JSON.parse(row.dataset.media);}catch(e){}}
+    if(q&&a.every(x=>x))qs.push({q,a,correct,media});
+  });
+  return qs;
+}
+
+window.saveGame=()=>{
+  const name=document.getElementById('game-name').value.trim();
+  const password=document.getElementById('game-password').value.trim();
+  const time=parseInt(document.getElementById('setting-time').value)||20;
+  const qs=collectQuestions();
+  if(!name){toast('❌ गेम का नाम लिखें');return;}
+  if(!password){toast('❌ होस्ट पासवर्ड सेट करें');return;}
+  if(!qs.length){toast('❌ कम से कम 1 पूरा सवाल भरें');return;}
+  loadData();
+  const id=editingGameId||('game_'+Date.now());
+  games[id]={id,name,time,password,questions:qs,createdAt:editingGameId?(games[id]?.createdAt||Date.now()):Date.now()};
+  saveData();
+  editingGameId=null;
+  document.getElementById('editor-title').textContent='➕ नया गेम बनाएं';
+  document.getElementById('questions-list').innerHTML='';
+  document.getElementById('game-name').value='';
+  document.getElementById('game-password').value='';
+  toast('✅ गेम सेव हो गया!');
+  navTo('my-games');
+};
+
+// ===== HOST GAME =====
+window.hostGame=(id)=>{
+  hostGameId=id;
+  loadData();
+  const g=games[id];
+  document.getElementById('host-login-overlay').style.display='flex';
+  document.getElementById('host-pwd').value='';
+  document.getElementById('host-err').textContent='';
+  const lbl=document.getElementById('host-game-label');
+  if(lbl) lbl.textContent=`🎮 ${g?.name||''}`;
+};
+window.verifyHost=()=>{
+  loadData();
+  const g=games[hostGameId];
+  const entered=document.getElementById('host-pwd').value.trim();
+  const correct=g?.password||'quiz123';
+  if(entered===correct){
+    document.getElementById('host-login-overlay').style.display='none';
+    startHosting(hostGameId);
+  }else{document.getElementById('host-err').textContent='❌ गलत पासवर्ड!';}
+};
+window.closeHostLogin=()=>document.getElementById('host-login-overlay').style.display='none';
+
+async function startHosting(id){
+  loadData();const g=games[id];
+  // Strip media from Firebase (too large) — store locally, send questions without media data
+  questions=g.questions;
+  timerSeconds=g.time;
+  gamePin=Math.floor(100000+Math.random()*900000).toString();
+  gameRef=ref(db,'games/'+gamePin);
+  playersRef=ref(db,'games/'+gamePin+'/players');
+  isHost=true;currentQIndex=0;playerData={};
+  // Send questions without media (media stays local for host display)
+  const qsForFirebase=questions.map(q=>({q:q.q,a:q.a,correct:q.correct,hasMedia:!!(q.media)}));
+  await set(gameRef,{status:'lobby',pin:gamePin,settings:{timerSeconds,qName:g.name,qCount:questions.length},questions:qsForFirebase,currentQ:-1,createdAt:Date.now()});
+  showScreen('host-lobby');
+  document.getElementById('lobby-pin').textContent=gamePin;
+  document.getElementById('lobby-link').textContent=location.href.split('?')[0]+'?pin='+gamePin;
+  onValue(playersRef,snap=>{
+    playerData=snap.val()||{};
+    const pl=Object.values(playerData);
+    const countEl=document.getElementById('players-count');
+    const emptyHint=document.getElementById('players-empty-hint');
+    if(countEl){
+      countEl.textContent=pl.length+' players जुड़े हैं';
+      countEl.style.color=pl.length>0?'#2ED573':'#FFA502';
+    }
+    if(emptyHint) emptyHint.style.display=pl.length?'none':'block';
+    const grid=document.getElementById('players-grid');grid.innerHTML='';
+    pl.forEach(p=>{
+      const ch=getOrAssignChar(p.name,p.name);
+      const c=document.createElement('div');c.className='player-chip';
+      c.innerHTML=`<span style="font-size:1.4rem">${ch}</span><span>${p.name}</span>`;
+      grid.appendChild(c);
+    });
+  });
+  toast('✅ Room बना! PIN: '+gamePin);
+}
+
+window.startGame=async()=>{await update(gameRef,{status:'question',currentQ:0,questionStartTime:Date.now(),timerSeconds});showHostQuestion(0);};
+
+function showHostQuestion(idx){
+  currentQIndex=idx;const q=questions[idx];
+  showScreen('host-question');
+  document.getElementById('host-q-counter').textContent=`सवाल ${idx+1}/${questions.length}`;
+  document.getElementById('host-q-text').textContent=q.q;
+  document.getElementById('host-answered').textContent='✓ 0 जवाब';
+  document.getElementById('host-next-btn').style.display='none';
+  // Show media
+  const mediaEl=document.getElementById('host-q-media');
+  if(q.media&&q.media.data){
+    mediaEl.innerHTML=buildMediaPreviewHTML(q.media);
+    // Remove the remove button in game mode
+    const rmBtn=mediaEl.querySelector('.remove-media');if(rmBtn)rmBtn.remove();
+  } else {mediaEl.innerHTML='';}
+  const opts=document.getElementById('host-opts');opts.innerHTML='';
+  ['laal','neela','hara','peela'].forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className=`opt-btn ${c}`;
+    b.innerHTML=`<span class="opt-letter">${['अ','ब','क','ड'][i]}</span>${q.a[i]}`;
+    b.disabled=true;opts.appendChild(b);
+  });
+  if(answersListener)off(ref(db,`games/${gamePin}/answers/${idx-1}`));
+  answersListener=onValue(ref(db,`games/${gamePin}/answers/${idx}`),snap=>{
+    const ans=snap.val()||{};
+    document.getElementById('host-answered').textContent=`✓ ${Object.keys(ans).length} जवाब`;
+    onValue(playersRef,s=>{playerData=s.val()||{};updateLiveBoard();},{onlyOnce:true});
+  });
+  startTimer(timerSeconds,'host',()=>revealAnswer(idx));
+}
+
+function revealAnswer(idx){
+  const q=questions[idx];
+  Array.from(document.getElementById('host-opts').children).forEach((b,i)=>{
+    if(i===q.correct)b.classList.add('sahi');else b.classList.add('galat');
+  });
+  update(gameRef,{status:'revealed',correctAnswer:q.correct});
+  // Check if >50% players got it wrong -> mock the crowd!
+  get(ref(db,`games/${gamePin}/players`)).then(snap=>{
+    const players=Object.values(snap.val()||{});
+    const total=players.length;
+    if(total<1){setTimeout(()=>showLBOverlay(idx),1200);return;}
+    const answers=players.filter(p=>p.lastAnswer!==undefined);
+    const wrong=answers.filter(p=>p.lastAnswer!==q.correct).length;
+    if(answers.length>0 && (wrong/answers.length)>0.5){
+      if(window.hbirdMockCrowd) window.hbirdMockCrowd();
+    }
+    setTimeout(()=>showLBOverlay(idx),1200);
+  }).catch(()=>setTimeout(()=>showLBOverlay(idx),1200));
+}
+
+function showLBOverlay(qIdx){
+  onValue(playersRef,snap=>{
+    playerData=snap.val()||{};
+    const pl=Object.values(playerData).map(p=>({...p})).sort((a,b)=>(b.score||0)-(a.score||0));
+    const top5=pl.slice(0,5);
+    const medals=['🥇','🥈','🥉','4️⃣','5️⃣'];
+    const container=document.getElementById('lb-overlay-rows');
+    container.innerHTML='';
+    top5.forEach((p,i)=>{
+      const pid=Object.keys(playerData).find(k=>playerData[k].name===p.name)||p.name;
+      const ch=getOrAssignChar(pid,p.name);
+      const prevRank=prevRanks[p.name];
+      let changeEl='',moveClass='';
+      if(prevRank!==undefined){
+        const diff=prevRank-(i+1);
+        if(diff>0){changeEl=`<div class="lb-ov-change up">▲${diff}</div>`;moveClass='pos-move-up';}
+        else if(diff<0){changeEl=`<div class="lb-ov-change down">▼${Math.abs(diff)}</div>`;moveClass='pos-move-down';}
+        else{changeEl=`<div class="lb-ov-change same">—</div>`;}
+      }
+      const row=document.createElement('div');
+      row.className=`lb-ov-row rank${i<3?i+1:''} ${moveClass}`;
+      row.style.animationDelay=`${i*0.12}s`;
+      row.innerHTML=`<div class="lb-ov-rank">${medals[i]}</div><div class="lb-ov-char">${ch}</div><div class="lb-ov-info"><div class="lb-ov-name">${p.name}</div><div class="lb-ov-pts">${p.score||0} pts</div></div>${changeEl}`;
+      container.appendChild(row);
+    });
+    // Update prevRanks
+    top5.forEach((p,i)=>prevRanks[p.name]=i+1);
+    const isLast=qIdx>=questions.length-1;
+    const nextBtn=document.getElementById('lb-overlay-next-btn');
+    nextBtn.textContent=isLast?'🏆 रिजल्ट देखें':'अगला सवाल →';
+    nextBtn.onclick=()=>{closeLBOverlay();if(isLast)endGame();else doNextQuestion();};
+    document.getElementById('lb-overlay-sub').textContent=`सवाल ${qIdx+1}/${questions.length} के बाद`;
+    document.getElementById('lb-overlay').classList.add('show');
+    updateLiveBoard();
+  },{onlyOnce:true});
+}
+
+function closeLBOverlay(){document.getElementById('lb-overlay').classList.remove('show');}
+
+async function doNextQuestion(){
+  const next=currentQIndex+1;
+  await update(gameRef,{status:'question',currentQ:next,questionStartTime:Date.now(),timerSeconds});
+  showHostQuestion(next);
+}
+
+window.nextQuestion=async()=>{
+  const next=currentQIndex+1;
+  if(next>=questions.length){await endGame();return;}
+  await update(gameRef,{status:'question',currentQ:next,questionStartTime:Date.now(),timerSeconds});
+  showHostQuestion(next);
+};
+
+async function endGame(){
+  clearInterval(timerInterval);
+  const pl=Object.values(playerData).map(p=>({name:p.name,score:p.score||0})).sort((a,b)=>b.score-a.score);
+  await update(gameRef,{status:'ended',finalScores:pl});
+  loadData();
+  if(!leaderboards[hostGameId])leaderboards[hostGameId]=[];
+  leaderboards[hostGameId].push({date:Date.now(),scores:pl});
+  saveLB();
+  showPodium(pl,games[hostGameId]?.name||'Quiz');
+}
+
+window.cancelGame=async()=>{if(gameRef)await update(gameRef,{status:'cancelled'});navTo('home');};
+
+// ===== TIMER =====
+function startTimer(secs,prefix,onEnd){
+  clearInterval(timerInterval);let rem=secs;
+  const circle=document.getElementById(prefix+'-timer-c');
+  const text=document.getElementById(prefix+'-timer-t');
+  function tick(){
+    text.textContent=rem;
+    const circ=2*Math.PI*27;
+    circle.style.strokeDasharray=circ;
+    circle.style.strokeDashoffset=circ*(1-rem/secs);
+    circle.style.stroke=rem<=5?'#FF4757':rem<=10?'#FFA502':'#2ED573';
+    if(rem<=0){clearInterval(timerInterval);onEnd();return;}
+    rem--;
+  }
+  tick();timerInterval=setInterval(tick,1000);
+}
+window.toggleLB=()=>{liveLBOpen=!liveLBOpen;document.getElementById('live-lb').classList.toggle('open',liveLBOpen);};
+function updateLiveBoard(){
+  const pl=Object.values(playerData).sort((a,b)=>(b.score||0)-(a.score||0));
+  const m=['🥇','🥈','🥉'];
+  document.getElementById('live-lb-rows').innerHTML=pl.slice(0,15).map((p,i)=>{
+    const ch=getOrAssignChar(p.name,p.name);
+    return`<div class="lb-row"><div class="lb-rank">${m[i]||i+1}</div><div style="font-size:1.2rem;margin-right:2px">${ch}</div><div class="lb-name">${p.name}</div><div class="lb-score">${p.score||0}</div></div>`;
+  }).join('');
+}
+
+// ===== JOIN =====
+const urlPin=new URLSearchParams(location.search).get('pin');
+if(urlPin){
+  document.getElementById('join-pin').value=urlPin;
+  document.getElementById('join-back-btn').style.display='none';
+  // Hide all host/admin UI - player only sees join screen
+  document.body.classList.add('player-only-mode');
+  showScreen('join');
+}
+
+window.joinGame=async()=>{
+  playerName=document.getElementById('join-name').value.trim();
+  const pin=document.getElementById('join-pin').value.trim();
+  const st=document.getElementById('join-status');
+  if(!playerName){st.textContent='❌ नाम लिखें';return;}
+  if(!pin||pin.length!==6){st.textContent='❌ 6-अंक PIN डालें';return;}
+  st.textContent='⏳ जुड़ रहे हैं...';
+  gamePin=pin;gameRef=ref(db,'games/'+pin);
+  const snap=await get(gameRef);
+  if(!snap.exists()){st.textContent='❌ Room नहीं मिला';return;}
+  const data=snap.val();
+  if(data.status==='ended'||data.status==='cancelled'){st.textContent='❌ यह गेम खत्म हो चुका है';return;}
+  // Check 250 player limit
+  const playersSnap=await get(ref(db,'games/'+pin+'/players'));
+  const existingCount=playersSnap.exists()?Object.keys(playersSnap.val()).length:0;
+  if(existingCount>=250){st.textContent='❌ Room भर गया (अधिकतम 250 players)';return;}
+  const newRef=push(ref(db,'games/'+pin+'/players'));
+  playerId=newRef.key;playerScore=0;
+  await set(newRef,{name:playerName,score:0,joinedAt:Date.now()});
+  // Assign cartoon char for this player
+  myChar=getOrAssignChar(playerId,playerName);
+  document.getElementById('pw-char').textContent=myChar;
+  document.getElementById('player-my-char').textContent=myChar;
+  document.getElementById('pw-name').textContent='👋 '+playerName;
+  document.getElementById('pw-game').textContent=(data.settings||{}).qName||'क्विज़ दुनिया';
+  showScreen('player-wait');st.textContent='';
+  if(gameListener)off(gameRef);
+  gameListener=onValue(gameRef,snap=>{
+    const d=snap.val();if(!d)return;
+    if(d.status==='question'&&d.questions)showPlayerQ(d.questions[d.currentQ],d.currentQ,d.questionStartTime,d.timerSeconds||20);
+    else if(d.status==='revealed')revealPlayer(d.correctAnswer);
+    else if(d.status==='ended')showPlayerPodium(d.finalScores||[]);
+    else if(d.status==='cancelled'){toast('⚠️ होस्ट ने गेम रद्द किया');navTo('home');}
+  });
+};
+
+let lastQIdx=-1;
+let lastRevealedIdx=-1;  // track which question was already revealed
+
+function showPlayerQ(q,idx,startTime,secs){
+  if(idx===lastQIdx)return;lastQIdx=idx;
+  lastRevealedIdx=-1; // reset reveal guard for new question
+  timerSeconds=secs;
+  showScreen('player-question');
+  // Bird: fix to bottom baseline, pointer-events:none so buttons not blocked
+  if(window._hbirdPlaceBird){
+    const W=window.innerWidth, H=window.innerHeight;
+    const bsiz=390;
+    document.getElementById('hbird-wrap').style.pointerEvents='none';
+    window._hbirdPlaceBird(W/2 - bsiz/2, H - bsiz - 8);
+    if(window._hbirdStopFly) window._hbirdStopFly();
+  }
+  playerAnswered=false;window._lastAns=null;
+  document.getElementById('player-rank-banner').style.display='none';
+  document.getElementById('player-q-counter').textContent=`सवाल ${idx+1}`;
+  document.getElementById('player-q-text').textContent=q.q;
+  document.getElementById('player-score').textContent=playerScore+' pts';
+  document.getElementById('player-answer-result').textContent='';
+  // Media — players see hasMedia indicator (actual media only on host screen)
+  const mediaEl=document.getElementById('player-q-media');
+  if(q.hasMedia){
+    mediaEl.innerHTML=`<div style="background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);border-radius:10px;padding:10px;font-size:0.8rem;color:var(--gold);text-align:center">🖥️ होस्ट की स्क्रीन देखें</div>`;
+  } else {mediaEl.innerHTML='';}
+  const opts=document.getElementById('player-opts');opts.innerHTML='';
+  ['laal','neela','hara','peela'].forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className=`opt-btn ${c}`;
+    b.innerHTML=`<span class="opt-letter">${['अ','ब','क','ड'][i]}</span>${q.a[i]}`;
+    b.onclick=()=>submitAns(i,idx,startTime,secs);
+    opts.appendChild(b);
+  });
+  const elapsed=Math.floor((Date.now()-startTime)/1000);
+  startTimer(Math.max(1,secs-elapsed),'player',()=>{
+    if(!playerAnswered){
+      Array.from(opts.children).forEach(b=>b.disabled=true);
+      const r=document.getElementById('player-answer-result');
+      r.textContent='⏰ समय खत्म!';r.style.color='#FF4757';
+    }
+  });
+}
+
+function submitAns(optIdx,qIdx,startTime,totalSecs){
+  if(playerAnswered)return;playerAnswered=true;clearInterval(timerInterval);
+  const timeTaken=Math.min((Date.now()-startTime)/1000,totalSecs);
+  const timeBonus=Math.max(0,totalSecs-timeTaken);
+  Array.from(document.getElementById('player-opts').children).forEach(b=>b.disabled=true);
+  window._lastAns={optIdx,timeBonus};
+  set(ref(db,`games/${gamePin}/answers/${qIdx}/${playerId}`),{answer:optIdx,timeTaken,playerName});
+  const r=document.getElementById('player-answer-result');
+  r.textContent='✓ जवाब दर्ज हुआ!';r.style.color='#2ED573';
+}
+
+function revealPlayer(correctIdx){
+  // Guard: only reveal once per question
+  if(lastRevealedIdx===lastQIdx)return;
+  lastRevealedIdx=lastQIdx;
+
+  const opts=document.getElementById('player-opts');
+  if(!opts||!opts.children.length)return;
+  Array.from(opts.children).forEach((b,i)=>{b.disabled=true;b.classList.add(i===correctIdx?'sahi':'galat');});
+  const r=document.getElementById('player-answer-result');
+  let isCorrect = false;
+  if(window._lastAns){
+    const{optIdx,timeBonus}=window._lastAns;
+    if(optIdx===correctIdx){
+      const pts=Math.round(500+Math.min(500,(timeBonus/timerSeconds)*500));playerScore+=pts;
+      r.textContent=`🎉 सही! +${pts} pts`;r.style.color='#2ED573';
+      update(ref(db,`games/${gamePin}/players/${playerId}`),{score:playerScore});
+      document.getElementById('player-score').textContent=playerScore+' pts';
+      const charEl=document.getElementById('player-my-char');
+      charEl.classList.add('char-bounce');
+      setTimeout(()=>charEl.classList.remove('char-bounce'),600);
+      isCorrect = true;
+    }else{
+      r.textContent=`❌ गलत! सही था: ${['अ','ब','क','ड'][correctIdx]}`;r.style.color='#FF4757';
+    }
+    window._lastAns=null;
+  } else {
+    r.textContent='⏰ समय खत्म!';r.style.color='#FFA502';
+  }
+  // Show bird motivation between answer and next question
+  if(window.hbirdShowMotivation) window.hbirdShowMotivation(isCorrect);
+  // Always show rank after reveal
+  updatePlayerRank();
+}
+
+function updatePlayerRank(){
+  // Wait a moment for Firebase score update to propagate
+  setTimeout(()=>{
+    get(ref(db,`games/${gamePin}/players`)).then(snap=>{
+      const all=snap.val()||{};
+      const sorted=Object.values(all).sort((a,b)=>(b.score||0)-(a.score||0));
+      const myIdx=sorted.findIndex(p=>p.name===playerName);
+      const rank=myIdx===-1?'?':myIdx+1;
+      const medals=['🥇','🥈','🥉'];
+      const rankStr=myIdx<3?medals[myIdx]:`#${rank}`;
+      const total=sorted.length;
+      document.getElementById('player-rank-text').textContent=`आपकी रैंक: ${rankStr} / ${total}  (${playerScore} pts)`;
+      document.getElementById('player-rank-banner').style.display='block';
+    });
+  },600);
+}
+
+function showPlayerPodium(scores){showPodium(scores,'');}
+
+// ===== PODIUM =====
+function showPodium(scores,gameName){
+  showScreen('podium');
+  document.getElementById('podium-game-name').textContent=gameName?`🎮 ${gameName}`:'';
+  const stage=document.getElementById('podium-stage');stage.innerHTML='';
+  // order: show as [2nd, 1st, 3rd] = left, center, right
+  // ranks: 0=1st, 1=2nd, 2=3rd in scores array
+  const displayOrder=[1,0,2]; // index in scores: 2nd place left, 1st center, 3rd right
+  const heights=[90,130,65];  // heights for 2nd, 1st, 3rd
+  const medals=['🥇','🥈','🥉'];
+  const colors=['p1','p2','p3']; // color classes by rank
+  displayOrder.forEach((scoreIdx,posIdx)=>{
+    const p=scores[scoreIdx];if(!p)return;
+    const ch=getOrAssignChar(p.name,p.name);
+    const col=document.createElement('div');
+    col.className=`podium-col ${colors[scoreIdx]}`;
+    col.innerHTML=`<div class="podium-avatar">${ch}</div><div class="podium-pname">${p.name}</div><div class="podium-pts">${p.score} pts</div><div class="podium-block" style="height:${heights[posIdx]}px">${medals[scoreIdx]}</div>`;
+    stage.appendChild(col);
+  });
+  const lbEl=document.getElementById('podium-lb');
+  lbEl.innerHTML='<div style="font-size:1rem;font-weight:800;color:var(--gold);text-align:center;margin-bottom:12px">📋 पूरा रिजल्ट</div>'+
+    scores.map((p,i)=>{const ch=getOrAssignChar(p.name,p.name);return`<div class="lb-row ${i<3?'rank'+(i+1):''}" style="animation-delay:${i*0.05}s"><div class="lb-rank">${medals[i]||i+1}</div><div style="font-size:1.4rem;margin-right:4px">${ch}</div><div class="lb-name">${p.name}</div><div class="lb-score">${p.score} pts</div></div>`;}).join('');
+  launchConfetti();
+  setTimeout(function(){
+    var stage=document.getElementById('podium-stage');
+    var p1col=stage?stage.querySelector('.podium-col.p1'):null;
+    var avatarEl=p1col?p1col.querySelector('.podium-avatar'):null;
+    if(avatarEl&&window._hbirdFlyTo){
+      var rect=avatarEl.getBoundingClientRect();
+      var tx=rect.left+rect.width/2-195;
+      var ty=rect.top-30;
+      window._hbirdFlyTo(tx,ty,function(){
+        launchHearts(rect.left+rect.width/2,rect.top+rect.height/2);
+        if(window.hbirdChirpSound)window.hbirdChirpSound();
+        if(window.hbirdShowQuote)window.hbirdShowQuote('\u{1F3C6} \u0935\u093f\u091c\u0947\u0924\u093e \u0915\u094b \u0939\u093e\u0930\u094d\u0926\u093f\u0915 \u092c\u0927\u093e\u0908! \u2764\uFE0F\u2764\uFE0F\u2764\uFE0F',3200);
+      });
+    }
+  },1400);
+}
+
+function launchConfetti(){
+  const wrap=document.getElementById('confetti-wrap');wrap.innerHTML='';
+  const colors=['#FFD700','#FF4757','#2ED573','#1E90FF','#FFA502','#FF6B6B','#4ECDC4'];
+  for(let i=0;i<80;i++){
+    const c=document.createElement('div');c.className='conf';
+    c.style.cssText=`left:${Math.random()*100}%;background:${colors[i%colors.length]};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*1.5}s;width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    wrap.appendChild(c);
+  }
+  setTimeout(()=>wrap.innerHTML='',6000);
+}
+function launchHearts(cx,cy){var wrap=document.getElementById('confetti-wrap');for(var i=0;i<28;i++){var h=document.createElement('div');var size=18+Math.random()*22;var angle=-60+Math.random()*120;var dist=80+Math.random()*120;var dur=1.2+Math.random()*1.2;var delay=Math.random()*0.8;var hx=Math.sin(angle*Math.PI/180)*dist;var hy=-Math.abs(Math.cos(angle*Math.PI/180)*dist);h.style.cssText='position:absolute;left:'+cx+'px;top:'+cy+'px;font-size:'+size+'px;opacity:1;pointer-events:none;animation:heartFly '+dur+'s ease-out '+delay+'s both;--hx:'+hx+'px;--hy:'+hy+'px';h.innerHTML='&#10084;&#65039;';wrap.appendChild(h);(function(el,d){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},d);})(h,(dur+delay)*1000+200);}}
+
+
+window.playAgain=()=>{if(isHost&&hostGameId)hostGame(hostGameId);else navTo('home');};
+
+// ===== LEADERBOARD SCREEN =====
+function renderLBScreen(){
+  loadData();
+  const sel=document.getElementById('lb-select');
+  sel.innerHTML='<option value="">— गेम चुनें —</option>';
+  Object.values(games).forEach(g=>{
+    const lb=leaderboards[g.id]||[];
+    if(lb.length){
+      const opt=document.createElement('option');
+      opt.value=g.id;opt.textContent=`${g.name} (${lb.length} बार खेला)`;
+      sel.appendChild(opt);
+    }
+  });
+  document.getElementById('lb-content').innerHTML='<div class="small text-center" style="margin-top:20px">ऊपर से गेम चुनें</div>';
+}
+
+window.showLB=(id)=>{
+  if(!id){document.getElementById('lb-content').innerHTML='';return;}
+  loadData();const lb=leaderboards[id]||[];const g=games[id];
+  if(!lb.length){document.getElementById('lb-content').innerHTML='<div class="small text-center">अभी कोई रिकॉर्ड नहीं</div>';return;}
+  const latest=lb[lb.length-1];const medals=['🥇','🥈','🥉'];
+  document.getElementById('lb-content').innerHTML=`
+    <div class="lb-game-title">${g?.name||'Quiz'}</div>
+    <div class="lb-game-date">आखिरी खेल: ${new Date(latest.date).toLocaleString('hi-IN')}</div>
+    <div class="lb-table">
+      ${latest.scores.map((p,i)=>`<div class="lb-row ${i<3?'rank'+(i+1):''}" style="animation-delay:${i*0.06}s"><div class="lb-rank">${medals[i]||i+1}</div><div class="lb-name">${p.name}</div><div class="lb-score">${p.score} pts</div></div>`).join('')}
+    </div>
+    <div style="margin-top:14px">
+      <div class="small" style="margin-bottom:8px;color:var(--text2)">पिछले ${lb.length} सेशन:</div>
+      ${lb.slice().reverse().map((session,i)=>`
+        <div style="background:var(--card2);border-radius:10px;padding:10px 14px;margin-bottom:8px;border:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+            <span class="small">सेशन ${lb.length-i}</span>
+            <span class="small">${new Date(session.date).toLocaleDateString('hi-IN')}</span>
+          </div>
+          ${session.scores.slice(0,3).map((p,j)=>`<span class="badge badge-gold" style="margin-right:5px">${medals[j]} ${p.name} (${p.score})</span>`).join('')}
+        </div>`).join('')}
+    </div>`;
+};
+
+window.viewGameLB=(id)=>{
+  navTo('leaderboard');
+  setTimeout(()=>{document.getElementById('lb-select').value=id;showLB(id);},100);
+};
+
+// ===== ANIMATED BACKGROUND =====
+(function initAnimatedBg(){
+  const bg=document.getElementById('animated-bg');
+  if(!bg)return;
+  // Big colorful orbs
+  const orbs=[
+    {color:'#6600ff',size:500,x:10,y:15,dur:22},
+    {color:'#0055ff',size:420,x:75,y:70,dur:28},
+    {color:'#ff2255',size:380,x:85,y:10,dur:18},
+    {color:'#00cc88',size:350,x:20,y:75,dur:32},
+    {color:'#ffaa00',size:300,x:50,y:45,dur:25},
+    {color:'#cc00ff',size:280,x:60,y:85,dur:20},
+  ];
+  orbs.forEach((o,i)=>{
+    const el=document.createElement('div');
+    el.className='bg-orb';
+    el.style.cssText=`width:${o.size}px;height:${o.size}px;background:radial-gradient(circle,${o.color}88 0%,${o.color}22 60%,transparent 100%);left:calc(${o.x}% - ${o.size/2}px);top:calc(${o.y}% - ${o.size/2}px);animation-duration:${o.dur}s;animation-delay:-${i*3.5}s`;
+    bg.appendChild(el);
+  });
+  // Twinkling stars
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div');
+    s.className='bg-star';
+    const sz=1+Math.random()*2.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${2+Math.random()*5}s;animation-delay:-${Math.random()*6}s`;
+    bg.appendChild(s);
+  }
+})();
+
+// ===== INIT =====
+loadData();
+setupMediaInputs();
+if(!urlPin)renderDashboard();
+
+// ===== HUMMINGBIRD ANIMATION - MULTI-SCREEN =====
+(function(){
+  const allQuotes = [
+    // Motivational
+    'करत करत अभ्यास के, जड़मति होत सुजान! 🌟',
+    'जहाँ चाह, वहाँ राह 💪',
+    'बूँद बूँद से सागर भरता है 🌊',
+    'उठो, जागो और लक्ष्य पाओ! 🎯',
+    'मेहनत का फल मीठा होता है 🍀',
+    'आगे बढ़ते रहो, रुकना मत! 🚀',
+    'विद्या विनय देती है 🎓',
+    'ज्ञान ही शक्ति है! 🔥',
+    'हर दिन एक नई शुरुआत है 🌅',
+    'सीखना कभी बंद मत करो ✨',
+    // Funny
+    'दिमाग़ का दही मत करो — क्विज़ खेलो! 😂',
+    'अक्ल बड़ी या भैंस? — अक्ल! 🐃😄',
+    'Google से पूछ लो? — नहीं! खुद सोचो! 🤓',
+    'सोचो मत ज़्यादा — जो लगे वो दे दो! 😜',
+    'रात को पढ़े थे ना? याद करो! 😅',
+    'सही जवाब दो वरना चिड़िया रोएगी! 🥺',
+    'अरे वाह! तुम तो बड़े होशियार हो! 🙌',
+    'भाई/बहन सो मत जाओ — अगला सवाल आ रहा है! 😤',
+    // Quiz-specific
+    'खेलो, सीखो, जीतो! 🏆',
+    'एक और सवाल, एक और जीत! ⭐',
+    'नया सवाल = नया मौका! 💡',
+    'ज्ञान की कोई सीमा नहीं 🌈',
+    'हार मत मानो — चैंपियन बनो! 🥇',
+    'एक सही जवाब हजार गलतियाँ धो देता है! ✨',
+  ];
+
+  const correctQuotes = [
+    '🎉 वाह! शाबाश! तुम ग्रेट हो!',
+    '🌟 बिल्कुल सही! एकदम धाँसू!',
+    '🔥 सही! तुम तो wizard हो!',
+    '✨ परफेक्ट! अगला सवाल भी ऐसे ही!',
+    '🏆 क्या बात है! Champion material!',
+    '💡 Brilliant! दिमाग़ चमक रहा है!',
+    '🎯 सटीक निशाना! Bullseye!',
+  ];
+
+  const wrongQuotes = [
+    '😅 अरे! इतना आसान था और चूक गए!',
+    '💪 गलती से ही सीखते हैं, उठो!',
+    '🐦 चिड़िया बोली: मत घबराओ, try karo!',
+    '📖 स्कूल में सोए थे क्या इस सवाल पर? 😬',
+    '🌈 हार से डरते नहीं — फिर से लड़ते हैं!',
+    '😂 Google पर मत जाओ — यहीं सीखो!',
+    '🏠 घर पर पढ़ाई हुई होती तो ये पता होता!',
+    '🎓 गलती = नया सीखने का मौका!',
+    '😎 चलो माफ किया — अगली बार पक्का!',
+  ];
+
+  // Mock crowd quotes (triggered when >50% players wrong)
+  const mockQuotes = [
+    '🤣 हाय हाय! इतने लोग गलत! पढ़ाई किसने की थी?? 😂',
+    '🤦 अरे भाई! इतनी आसान चीज़ नहीं पता? गूगल लीजिए! 😂',
+    '😭 जितने लोग गलत हुए... नानी-दाدी को बुलाओ समझाने!',
+    '💩 इतने गलत जवाब?! चिड़िया लुढ़क रही है आनंद से! 🤣',
+    '🧐 आधे से ज़्याدा गलत! क्या सवाल पढ़कर आए थे?? 😂😂',
+    '😿 आँसू आ रहे हैं! इतने गलत देखकर दिल दुख गया गुरू! 😂',
+    '🤓 गुरू पढ़े नहीं हो क्या?! इससे आसान सवाल नहीं होगा! 🤣',
+  ];
+
+  // Sound
+  window.hbirdChirpSound = function() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [1400,1800,1600,2000,1500].forEach((f,i)=>{
+        const o=ctx.createOscillator(), g=ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.type='sine';
+        o.frequency.setValueAtTime(f, ctx.currentTime+i*0.08);
+        o.frequency.exponentialRampToValueAtTime(f*1.3, ctx.currentTime+i*0.08+0.06);
+        g.gain.setValueAtTime(0.16, ctx.currentTime+i*0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+i*0.08+0.12);
+        o.start(ctx.currentTime+i*0.08);
+        o.stop(ctx.currentTime+i*0.08+0.15);
+      });
+    } catch(e){}
+  };
+
+  // DOM refs
+  const wrap = document.getElementById('hbird-wrap');
+  const canvas = document.getElementById('hbird-canvas');
+  const quoteEl = document.getElementById('hbird-quote');
+  if(!wrap||!canvas||!quoteEl) return;
+  const c = canvas.getContext('2d');
+
+  // Bird size doubled: canvas = 600x600, cx/cy = 300
+  const BSIZ = 600;
+  const BCX = 300, BCY = 300;
+
+  // State
+  let birdX = window.innerWidth - 220;
+  let birdY = window.innerHeight - 220;
+  let wingPhase = 0, bodyBob = 0, bobDir = 1;
+  let quoteIdx = Math.floor(Math.random()*allQuotes.length);
+  let quoteTimer = null;
+  let flyInterval = null;
+  let lastCornerIdx = -1;
+  let isVisible = true;
+
+  // --- FAINT / CROWD SCENE state ---
+  let faintMode = false;         // true while big faint scene playing
+  let faintScale = 1;            // current scale during faint
+  let faintPhase = 'none';       // 'growing'|'fainted'|'recovering'
+  let faintTimer = null;
+  let minibirds = [];            // array of {x,y,angle,phase,t}
+  let waterDrops = [];           // water-mug drops
+  let faintStartTime = 0;
+
+  // Position bird
+  function placeBird(x, y) {
+    birdX = x; birdY = y;
+    wrap.style.left = x + 'px';
+    wrap.style.top  = y + 'px';
+  }
+
+  // Show quote bubble near bird
+  function showQuote(text, duration) {
+    if(!quoteEl) return;
+    quoteEl.textContent = text;
+    quoteEl.style.opacity = '1';
+    quoteEl.style.fontSize = faintMode ? '1rem' : '0.82rem';
+
+    let qx = birdX + BSIZ*0.5 + 10, qy = birdY + 20;
+    if(birdX > window.innerWidth*0.55) qx = birdX - 215;
+    if(birdY > window.innerHeight*0.7) qy = birdY - 80;
+    qx = Math.max(8, Math.min(window.innerWidth-225, qx));
+    qy = Math.max(8, Math.min(window.innerHeight-120, qy));
+    quoteEl.style.left = qx + 'px';
+    quoteEl.style.top  = qy + 'px';
+
+    if(quoteTimer) clearTimeout(quoteTimer);
+    quoteTimer = setTimeout(() => { quoteEl.style.opacity = '0'; }, duration||2800);
+  }
+
+  // Called from player answer reveal
+  window.hbirdShowMotivation = function(isCorrect) {
+    if(!isVisible || faintMode) return;
+    // Stay at bottom baseline - don't move to center (would block screen)
+    hbirdChirpSound();
+    if(!isCorrect) {
+      const mockType = Math.floor(Math.random() * 5);
+      triggerMockPose(mockType);
+      const msg = mockQuotes[Math.floor(Math.random()*mockQuotes.length)];
+      setTimeout(() => showQuote(msg, 4000), 300);
+    } else {
+      const msg = correctQuotes[Math.floor(Math.random()*correctQuotes.length)];
+      setTimeout(() => showQuote(msg, 3200), 400);
+    }
+  };
+
+  // Called from host when >50% crowd wrong -> MEGA faint scene
+  window.hbirdMockCrowd = function(msg) {
+    if(!isVisible) return;
+    triggerCrowdFaint(msg);
+  };
+
+  // Smart landing - full screen + DOM elements
+  function getSpots() {
+    const W = window.innerWidth, H = window.innerHeight;
+    const bsz = BSIZ;
+    const domSpots = [];
+    const targets = [
+      {sel:'#nav-home',lbl:'home'},
+      {sel:'#nav-new',lbl:'new'},
+      {sel:'#nav-games',lbl:'games'},
+      {sel:'#nav-lb',lbl:'lb'},
+      {sel:'.menu-logo',lbl:'logo'},
+      {sel:'.home-big-title',lbl:'title'},
+      {sel:'.home-tagline',lbl:'tagline'},
+      {sel:'.btn-gold',lbl:'btngold'},
+      {sel:'.section-head',lbl:'sechead'},
+      {sel:'.card-title',lbl:'cardtitle'},
+      {sel:'.pin-number',lbl:'pin'},
+      {sel:'.music-btn',lbl:'music'},
+      {sel:'.podium-title',lbl:'podiumtitle'},
+    ];
+    targets.forEach(function(t) {
+      try {
+        const el = document.querySelector(t.sel);
+        if(el && el.offsetParent !== null) {
+          const r = el.getBoundingClientRect();
+          if(r.width > 0 && r.height > 0 && r.top > 50 && r.bottom < H-10) {
+            domSpots.push({ x: r.left + r.width/2 - bsz/2, y: r.top - bsz*0.4, lbl: t.lbl });
+          }
+        }
+      } catch(e){}
+    });
+    const gridSpots = [
+      {x:10,        y:70},
+      {x:W-bsz-10,  y:70},
+      {x:W/2-bsz/2, y:70},
+      {x:10,        y:H*0.28},
+      {x:W-bsz-10,  y:H*0.28},
+      {x:W/2-bsz/2, y:H*0.25},
+      {x:W*0.2,     y:H*0.4},
+      {x:W*0.65,    y:H*0.4},
+      {x:10,        y:H*0.55},
+      {x:W-bsz-10,  y:H*0.55},
+      {x:W/2-bsz/2, y:H*0.5},
+      {x:W*0.15,    y:H*0.7},
+      {x:W*0.7,     y:H*0.7},
+      {x:10,        y:H-bsz-10},
+      {x:W-bsz-10,  y:H-bsz-10},
+      {x:W/2-bsz/2, y:H-bsz-10},
+    ];
+    return [...domSpots,...gridSpots].map(function(s){
+      return {lbl:s.lbl||null, x:Math.max(0,Math.min(W-bsz,s.x)), y:Math.max(65,Math.min(H-bsz,s.y))};
+    });
+  }
+
+  // ===== CROWD FAINT - 5x size, falls, faints, mini birds, water mugs =====
+  function triggerCrowdFaint(customMsg) {
+    if(faintMode) return;
+    faintMode = true;
+    stopFlying();
+    // Center on screen
+    const W = window.innerWidth, H = window.innerHeight;
+    placeBird(W/2 - BSIZ*2.5, H/2 - BSIZ*2.5);
+    wrap.style.transition = 'left 0.3s, top 0.3s';
+    faintPhase = 'growing';
+    faintScale = 1;
+    faintStartTime = Date.now();
+
+    // Spawn 6-7 mini birds flying around
+    minibirds = [];
+    for(let i=0;i<7;i++) {
+      minibirds.push({
+        angle: (i/7)*Math.PI*2,
+        radius: 180 + Math.random()*80,
+        speed: 0.04 + Math.random()*0.03,
+        phase: Math.random()*Math.PI*2,
+        size: 0.25 + Math.random()*0.15,
+      });
+    }
+
+    // Water drop spawn after 2.5s (2 mugs)
+    waterDrops = [];
+    setTimeout(()=>{
+      // spawn water drops from left and right mugs
+      for(let i=0;i<30;i++){
+        waterDrops.push({
+          side: i<15?-1:1,
+          t: 0,
+          delay: i*0.06,
+          speed: 0.015+Math.random()*0.01,
+          size: 4+Math.random()*6,
+        });
+      }
+    }, 2600);
+
+    const msg = customMsg || mockQuotes[Math.floor(Math.random()*mockQuotes.length)];
+    setTimeout(()=>{
+      showQuote('😵 इतने गलत जवाब देखकर बर्ड बेहोश हो गई! 💫', 5000);
+    }, 800);
+    setTimeout(()=>{
+      showQuote(msg, 4500);
+    }, 4000);
+
+    // Recovery after 7s
+    faintTimer = setTimeout(()=>{
+      faintMode = false; faintPhase = 'none'; faintScale = 1;
+      minibirds = []; waterDrops = [];
+      wrap.style.transform = 'scale(1)';
+      wrap.style.transition = 'left 0.9s cubic-bezier(0.4,0,0.2,1), top 0.9s cubic-bezier(0.4,0,0.2,1)';
+      placeBird(W/2 - BSIZ/2, 80);
+      showQuote('😤 ठीक है... अगली बार सोच-समझकर जवाब देना! 💪', 3500);
+      hbirdChirpSound();
+      startFlying();
+    }, 7500);
+  }
+
+  var uiQuotes = {'home':'\u0918\u0930 \u091C\u0948\u0938\u093E \u0915\u094B\u0908 \u0928\u0939\u0940\u0902! \uD83C\uDFE0','new':'\u0928\u092F\u093E \u0917\u0947\u092E \u092C\u0928\u093E\u0913! \uD83C\uDFAE','games':'\u092E\u0947\u0930\u0947 \u0917\u0947\u092E\u094D\u0938 \u0926\u0947\u0916\u0947\u0902! \uD83D\uDC40','lb':'\u091A\u0948\u092E\u094D\u092A\u093F\u092F\u0928 \u0915\u094C\u0928? \uD83C\uDFC6','logo':'\uD83C\uDFAF \u0915\u094D\u0935\u093F\u091C\u093C \u0926\u0941\u0928\u093F\u092F\u093E! \uD83D\uDC9C','title':'\u092F\u0947 \u0928\u093E\u092E \u092A\u0922\u093C\u0915\u0930 \u0916\u0941\u0936\u0940 \u0939\u0941\u0908 \uD83D\uDE04','tagline':'\u0916\u0947\u0932\u094B \u0914\u0930 \u091C\u0940\u0924\u094B! \uD83C\uDF1F','btngold':'\u0907\u0938 \u092C\u091F\u0928 \u0915\u094B \u0926\u092C\u093E\u0913! \uD83D\uDC4A','sechead':'\u092F\u0947 \u0936\u0940\u0930\u094D\u0937\u0915 \u092A\u0922\u093C\u094B! \uD83D\uDCD6','cardtitle':'\u092F\u0947 \u0915\u093E\u0930\u094D\u0921 \u092E\u0941\u091D\u0947 \u092A\u0938\u0902\u0926 \u0939\u0948 \uD83C\uDCCF','pin':'\u092F\u0947 PIN \u092F\u093E\u0926 \u0930\u0916\u0928\u093E! \uD83D\uDD11','music':'\u0938\u0902\u0917\u0940\u0924 \u0938\u0941\u0928\u094B! \uD83C\uDFB5','podiumtitle':'\u0935\u093F\u091C\u0947\u0924\u093E \u0924\u0941\u092E \u0939\u094B! \uD83E\uDD47'};
+  function flyToNext() {
+    if(!isVisible) return;
+    const spots = getSpots();
+    let next = lastCornerIdx, att = 0;
+    while(next === lastCornerIdx && att < 30) { next = Math.floor(Math.random()*spots.length); att++; }
+    lastCornerIdx = next;
+    const s = spots[next];
+    placeBird(s.x, s.y);
+    hbirdChirpSound();
+    let q;
+    if(s.lbl && uiQuotes[s.lbl]) {
+      q = uiQuotes[s.lbl];
+    } else {
+      q = allQuotes[quoteIdx % allQuotes.length];
+      quoteIdx++;
+    }
+    setTimeout(() => showQuote(q, 2800), 900);
+  }
+
+  // Start flying every 5 seconds
+  function startFlying() {
+    if(flyInterval) clearInterval(flyInterval);
+    flyInterval = setInterval(flyToNext, 5000);
+  }
+  function stopFlying() {
+    if(flyInterval) clearInterval(flyInterval);
+    flyInterval = null;
+    quoteEl.style.opacity = '0';
+  }
+
+  // Show/hide based on screen
+  const activeScreens = new Set(['home','host-question','player-question','player-wait','host-lobby','podium','my-games','new-game','leaderboard','join']);
+  const origNavTo = window.navTo;
+  if(origNavTo) {
+    window.navTo = function(screen) {
+      origNavTo(screen);
+      if(screen === 'player-question' || screen === 'player-wait') {
+        // On player game screen: fix bird to bottom, stop flying, no pointer blocking
+        wrap.style.pointerEvents = 'none';
+        isVisible = true;
+        stopFlying();
+        // Place at bottom center baseline
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        placeBird(W/2 - BSIZ/2, H - BSIZ - 8);
+      } else if(screen === 'host-question') {
+        wrap.style.pointerEvents = 'none';
+        isVisible = true;
+        stopFlying();
+        placeBird(window.innerWidth - BSIZ - 10, 75);
+      } else {
+        wrap.style.pointerEvents = 'auto';
+        wrap.style.display = 'block';
+        isVisible = true;
+        startFlying();
+      }
+    };
+  }
+
+  window._hbirdFlyTo=function(tx,ty,cb){placeBird(tx,ty);if(cb)setTimeout(cb,970);};
+  window.hbirdShowQuote=showQuote;
+  window._hbirdStopFly=stopFlying;
+  window._hbirdPlaceBird=placeBird;
+
+    // Hover
+  wrap.addEventListener('mouseenter', () => {
+    hbirdChirpSound();
+    showQuote(allQuotes[Math.floor(Math.random()*allQuotes.length)], 2500);
+  });
+
+  // Mock pose state
+  // 0=normal 1=legs-in-air 2=on-back-head-wobble 3=belly-scratch 4=belly-laugh-tears 5=rolling-laugh
+  let mockPoseMode = 0;
+  let mockPoseTimer = null;
+  let tearDrops = [];  // for laugh-tears pose
+
+  function triggerMockPose(type) {
+    if(type === undefined) type = Math.floor(Math.random()*5)+1;
+    mockPoseMode = type;
+    tearDrops = [];
+    if(type === 4 || type === 5) {
+      // Spawn tear drops
+      for(let i=0;i<12;i++){
+        tearDrops.push({x: (Math.random()-0.5)*60, y:0, vy: 1+Math.random()*2, t:Math.random()*20, side:Math.random()>0.5?1:-1});
+      }
+    }
+    if(mockPoseTimer) clearTimeout(mockPoseTimer);
+    mockPoseTimer = setTimeout(() => { mockPoseMode = 0; tearDrops=[]; }, 4500);
+  }
+
+  // Draw hummingbird on canvas - 390x390, cx=195, cy=195
+  function draw() {
+    c.clearRect(0, 0, BSIZ, BSIZ);
+    const now = Date.now();
+
+    // ── FAINT SCENE ──────────────────────────────────────────────
+    if(faintMode) {
+      const elapsed = (now - faintStartTime)/1000;
+      // Scale: grow to 5x over 1.5s, stay for ~4s, shrink back
+      if(elapsed < 1.5) {
+        faintScale = 1 + (5-1)*(elapsed/1.5);
+        faintPhase = 'growing';
+      } else if(elapsed < 5.5) {
+        faintScale = 5;
+        faintPhase = 'fainted';
+      } else {
+        faintScale = Math.max(1, 5-(elapsed-5.5)*2);
+        faintPhase = 'recovering';
+      }
+      // Apply scale via wrap CSS transform
+      wrap.style.transform = `scale(${faintScale})`;
+      wrap.style.transformOrigin = 'center center';
+
+      // Draw fallen bird (on belly, tongue out, circle eyes)
+      const cx2 = BCX, cy2 = BCY;
+      c.save();
+      // Tilt 80 degrees (lying on belly/ground)
+      c.translate(cx2, cy2+30);
+      c.rotate(1.4); // ~80deg
+      c.translate(-cx2, -(cy2+30));
+
+      const bob2 = Math.abs(Math.sin(now/300))*3;
+
+      // Wings splayed out flat
+      c.save(); c.translate(cx2-8, cy2-2); c.rotate(-1.2);
+      const wgFL = c.createLinearGradient(0,0,-56,-16);
+      wgFL.addColorStop(0,'rgba(99,102,241,0.9)'); wgFL.addColorStop(1,'rgba(196,181,253,0.4)');
+      c.fillStyle=wgFL; c.beginPath(); c.ellipse(-28,-8,44,14,0,0,Math.PI*2); c.fill();
+      c.restore();
+      c.save(); c.translate(cx2+8, cy2-2); c.rotate(1.2);
+      const wgFR = c.createLinearGradient(0,0,56,-16);
+      wgFR.addColorStop(0,'rgba(99,102,241,0.9)'); wgFR.addColorStop(1,'rgba(196,181,253,0.4)');
+      c.fillStyle=wgFR; c.beginPath(); c.ellipse(28,-8,44,14,0,0,Math.PI*2); c.fill();
+      c.restore();
+
+      // Body
+      const bg2 = c.createRadialGradient(cx2-3,cy2-3,2,cx2,cy2,18);
+      bg2.addColorStop(0,'#a78bfa'); bg2.addColorStop(1,'#5b21b6');
+      c.fillStyle=bg2; c.beginPath(); c.ellipse(cx2,cy2,14,18,0,0,Math.PI*2); c.fill();
+      // Belly
+      c.fillStyle='rgba(196,181,253,0.9)';
+      c.beginPath(); c.ellipse(cx2,cy2+5,8,11,0,0,Math.PI*2); c.fill();
+      // Head
+      const hg2 = c.createRadialGradient(cx2-2,cy2-17,1,cx2,cy2-16,11);
+      hg2.addColorStop(0,'#c4b5fd'); hg2.addColorStop(1,'#6d28d9');
+      c.fillStyle=hg2; c.beginPath(); c.ellipse(cx2,cy2-16,11,10,0,0,Math.PI*2); c.fill();
+      // Beak
+      c.strokeStyle='#92400e'; c.lineWidth=2.5; c.lineCap='round';
+      c.beginPath(); c.moveTo(cx2,cy2-22); c.lineTo(cx2+22,cy2-26); c.stroke();
+
+      // SPIRAL eyes (dizzy circles)
+      [cx2-5, cx2+5].forEach((ex)=>{
+        c.strokeStyle='#1a1a2e'; c.lineWidth=1.5;
+        c.beginPath(); c.arc(ex,cy2-17,5,0,Math.PI*2); c.stroke();
+        c.beginPath(); c.arc(ex,cy2-17,3,0,Math.PI*2); c.stroke();
+        c.beginPath(); c.arc(ex,cy2-17,1,0,Math.PI*2); c.stroke();
+        // X eyes
+        c.strokeStyle='#dc2626'; c.lineWidth=2;
+        c.beginPath(); c.moveTo(ex-4,cy2-21); c.lineTo(ex+4,cy2-13); c.stroke();
+        c.beginPath(); c.moveTo(ex+4,cy2-21); c.lineTo(ex-4,cy2-13); c.stroke();
+      });
+
+      // TONGUE OUT
+      c.fillStyle='#f87171';
+      c.beginPath(); c.ellipse(cx2+16,cy2-22,4,2.5,0.3,0,Math.PI*2); c.fill();
+      c.beginPath(); c.ellipse(cx2+20,cy2-20,3,2,0.3,0,Math.PI*2); c.fill();
+
+      // Dizzy stars/circles floating around head
+      const starAngle = now/400;
+      for(let si=0;si<3;si++){
+        const sa = starAngle + si*(Math.PI*2/3);
+        const sx = cx2 + Math.cos(sa)*24;
+        const sy = (cy2-20) + Math.sin(sa)*12;
+        c.font='16px serif'; c.textAlign='center'; c.textBaseline='middle';
+        c.fillText(['⭐','💫','✨'][si], sx, sy);
+      }
+      c.restore();
+
+      // Legs twitching in air
+      const kick2 = Math.sin(now/80)*20;
+      c.save();
+      c.translate(cx2, cy2);
+      c.rotate(1.4);
+      c.translate(-cx2, -cy2);
+      c.strokeStyle='#92400e'; c.lineWidth=3; c.lineCap='round';
+      c.beginPath(); c.moveTo(cx2-6,cy2+14); c.lineTo(cx2-6+kick2,cy2+34); c.stroke();
+      c.beginPath(); c.moveTo(cx2+6,cy2+14); c.lineTo(cx2+6-kick2,cy2+34); c.stroke();
+      c.restore();
+
+      // MINI BIRDS flying around
+      minibirds.forEach((mb,i)=>{
+        mb.angle += mb.speed;
+        const W2=BSIZ, H2=BSIZ;
+        const mx = BCX + Math.cos(mb.angle)*mb.radius;
+        const my = BCY + Math.sin(mb.angle)*mb.radius*0.4;
+        if(mx<0||mx>W2||my<0||my>H2) return;
+        c.save();
+        c.translate(mx, my);
+        c.scale(mb.size, mb.size);
+        // tiny bird body
+        c.fillStyle='#8b5cf6';
+        c.beginPath(); c.ellipse(0,0,7,9,0,0,Math.PI*2); c.fill();
+        c.fillStyle='#c4b5fd';
+        c.beginPath(); c.ellipse(0,4,4,5,0,0,Math.PI*2); c.fill();
+        // tiny head
+        c.fillStyle='#6d28d9';
+        c.beginPath(); c.ellipse(0,-9,5,4.5,0,0,Math.PI*2); c.fill();
+        // tiny wings
+        const tw = Math.sin(now/80+mb.phase)*8;
+        c.fillStyle='rgba(99,102,241,0.8)';
+        c.beginPath(); c.ellipse(-8,-2,10,3,(-0.4+tw*0.05),0,Math.PI*2); c.fill();
+        c.beginPath(); c.ellipse(8,-2,10,3,(0.4-tw*0.05),0,Math.PI*2); c.fill();
+        // tiny eyes as X
+        c.strokeStyle='#dc2626'; c.lineWidth=1.2;
+        c.beginPath(); c.moveTo(-3,-11); c.lineTo(0,-8); c.stroke();
+        c.beginPath(); c.moveTo(0,-11); c.lineTo(-3,-8); c.stroke();
+        c.beginPath(); c.moveTo(1,-11); c.lineTo(4,-8); c.stroke();
+        c.beginPath(); c.moveTo(4,-11); c.lineTo(1,-8); c.stroke();
+        c.restore();
+      });
+
+      // WATER DROPS from 2 mugs (left and right)
+      if(waterDrops.length>0){
+        // Draw 2 mugs
+        [-1,1].forEach(side=>{
+          const mx2 = BCX + side*100;
+          const my2 = BCY - 30;
+          c.save();
+          c.translate(mx2, my2);
+          c.rotate(side * -0.5);
+          c.fillStyle='#60a5fa';
+          c.beginPath(); c.roundRect(-12,-16,24,28,4); c.fill();
+          c.strokeStyle='#3b82f6'; c.lineWidth=2;
+          c.beginPath(); c.roundRect(-12,-16,24,28,4); c.stroke();
+          c.strokeStyle='#93c5fd'; c.lineWidth=2;
+          c.beginPath(); c.moveTo(12,-8); c.bezierCurveTo(20,-8,20,4,12,4); c.stroke();
+          // water stream
+          c.fillStyle='rgba(147,197,253,0.7)';
+          c.beginPath(); c.ellipse(0,14,5,8,0,0,Math.PI*2); c.fill();
+          c.restore();
+        });
+        // Animate drops falling toward bird head
+        waterDrops.forEach(wd=>{
+          wd.t += wd.speed;
+          if(wd.t < wd.delay) return;
+          const progress = Math.min(1, (wd.t-wd.delay)*1.5);
+          const startX = BCX + wd.side*100;
+          const startY = BCY - 15;
+          const endX = BCX + wd.x;
+          const endY = BCY - 20;
+          const dropX = startX + (endX-startX)*progress;
+          const dropY = startY + (endY-startY)*progress;
+          c.fillStyle='rgba(96,165,250,0.8)';
+          c.beginPath(); c.ellipse(dropX, dropY, wd.size*0.5, wd.size, 0, 0, Math.PI*2); c.fill();
+        });
+        // Remove completed drops
+        waterDrops = waterDrops.filter(wd=>wd.t<1.5);
+      }
+
+      return; // skip normal draw
+    }
+    // ── End faint scene ─────────────────────────────────────────
+
+    // Reset faint transform for normal mode
+    wrap.style.transform = 'scale(1)';
+
+    c.clearRect(0, 0, BSIZ, BSIZ);
+
+    const cx = BCX, cy = BCY + bodyBob;
+    const wf = Math.sin(wingPhase) * 22;
+
+    // ── Pose transform ──────────────────────────────────────────
+    c.save();
+    if(mockPoseMode === 1) {
+      // Legs in air: flip upside down, wobble side to side
+      const wobble = Math.sin(now/120) * 12;
+      c.translate(cx + wobble, cy);
+      c.rotate(Math.PI);
+      c.translate(-cx, -cy);
+    } else if(mockPoseMode === 2) {
+      // On back: flipped + head rotating left-right
+      const headWobble = Math.sin(now/150) * 18;
+      c.translate(cx, cy);
+      c.rotate((Math.PI + headWobble*Math.PI/180));
+      c.translate(-cx, -cy);
+    } else if(mockPoseMode === 3) {
+      // Belly scratch: tilted ~30deg, bouncing
+      const bounce = Math.abs(Math.sin(now/180)) * 8;
+      c.translate(cx, cy - bounce);
+      c.rotate(0.52);
+      c.translate(-cx, -(cy - bounce));
+    } else if(mockPoseMode === 4) {
+      // Belly laugh with tears - shake side to side
+      const shake = Math.sin(now/60)*10;
+      const bounce4 = Math.abs(Math.sin(now/100))*12;
+      c.translate(cx+shake, cy-bounce4);
+      c.rotate(0.3);
+      c.translate(-cx, -(cy));
+    } else if(mockPoseMode === 5) {
+      // Rolling on ground laugh
+      const roll = now/200;
+      c.translate(cx, cy+10);
+      c.rotate(Math.sin(roll)*0.6);
+      c.translate(-cx, -(cy+10));
+    }
+    // ────────────────────────────────────────────────────────────
+
+    // Left wing - realistic hummingbird wing (bigger, more detailed)
+    c.save(); c.translate(cx-12, cy-4); c.rotate((-45+wf*1.4)*Math.PI/180);
+    const wgL = c.createLinearGradient(0,0,-56,-20);
+    wgL.addColorStop(0,'rgba(99,102,241,0.95)');
+    wgL.addColorStop(0.3,'rgba(139,92,246,0.82)');
+    wgL.addColorStop(0.7,'rgba(167,139,250,0.55)');
+    wgL.addColorStop(1,'rgba(196,181,253,0.2)');
+    c.fillStyle = wgL;
+    // Primary feather (long)
+    c.beginPath(); c.ellipse(-30,-8,46,12,0,0,Math.PI*2); c.fill();
+    // Secondary feather (shorter, lower)
+    c.globalAlpha=0.6;
+    c.beginPath(); c.ellipse(-18,6,28,7,0.2,0,Math.PI*2); c.fill();
+    c.globalAlpha=1;
+    c.restore();
+
+    // Right wing - realistic hummingbird wing
+    c.save(); c.translate(cx+12, cy-4); c.rotate((45-wf*1.4)*Math.PI/180);
+    const wgR = c.createLinearGradient(0,0,56,-20);
+    wgR.addColorStop(0,'rgba(99,102,241,0.95)');
+    wgR.addColorStop(0.3,'rgba(139,92,246,0.82)');
+    wgR.addColorStop(0.7,'rgba(167,139,250,0.55)');
+    wgR.addColorStop(1,'rgba(196,181,253,0.2)');
+    c.fillStyle = wgR;
+    c.beginPath(); c.ellipse(30,-8,46,12,0,0,Math.PI*2); c.fill();
+    c.globalAlpha=0.6;
+    c.beginPath(); c.ellipse(18,6,28,7,-0.2,0,Math.PI*2); c.fill();
+    c.globalAlpha=1;
+    c.restore();
+
+    // Tail
+    c.save(); c.translate(cx, cy+22);
+    const tg = c.createLinearGradient(0,0,0,22);
+    tg.addColorStop(0,'#6d28d9'); tg.addColorStop(1,'#4c1d95');
+    c.fillStyle = tg;
+    [[-11,16,-0.3],[0,12,0],[11,16,0.3]].forEach(([ox,oy,r])=>{
+      c.beginPath(); c.ellipse(ox,oy,6,14,r,0,Math.PI*2); c.fill();
+    });
+    c.restore();
+
+    // Body
+    const bg = c.createRadialGradient(cx-5,cy-5,3,cx,cy,28);
+    bg.addColorStop(0,'#a78bfa'); bg.addColorStop(0.5,'#7c3aed'); bg.addColorStop(1,'#5b21b6');
+    c.fillStyle = bg;
+    c.beginPath(); c.ellipse(cx,cy,22,28,0,0,Math.PI*2); c.fill();
+
+    // Belly
+    const belly = c.createRadialGradient(cx,cy+5,2,cx,cy+8,16);
+    belly.addColorStop(0,'rgba(196,181,253,0.9)'); belly.addColorStop(1,'rgba(196,181,253,0)');
+    c.fillStyle = belly;
+    c.beginPath(); c.ellipse(cx,cy+8,13,17,0,0,Math.PI*2); c.fill();
+
+    // Head
+    const hg = c.createRadialGradient(cx-3,cy-26,2,cx,cy-24,17);
+    hg.addColorStop(0,'#c4b5fd'); hg.addColorStop(0.4,'#8b5cf6'); hg.addColorStop(1,'#6d28d9');
+    c.fillStyle = hg;
+    c.beginPath(); c.ellipse(cx,cy-24,17,16,0,0,Math.PI*2); c.fill();
+
+    // Crown feathers
+    [[cx-9,cy-40,-0.4,'#f472b6'],[cx,cy-43,0,'#fb7185'],[cx+9,cy-40,0.4,'#f472b6']].forEach(([fx,fy,rot,col])=>{
+      c.save(); c.translate(fx,fy); c.rotate(rot);
+      c.fillStyle=col; c.beginPath(); c.ellipse(0,0,5,11,0,0,Math.PI*2); c.fill();
+      c.restore();
+    });
+
+    // Eyes - normal or laughing or X
+    if(mockPoseMode === 4 || mockPoseMode === 5) {
+      // Laughing eyes (happy arcs) + tears streaming
+      c.strokeStyle = '#1a1a2e'; c.lineWidth = 3.5;
+      c.beginPath(); c.arc(cx-8,cy-25,6,Math.PI,0); c.stroke();
+      c.beginPath(); c.arc(cx+8,cy-25,6,Math.PI,0); c.stroke();
+      // Tear streams
+      tearDrops.forEach(td=>{
+        td.t+=0.5;
+        td.y+=td.vy;
+        c.fillStyle='rgba(96,165,250,0.8)';
+        c.beginPath(); c.ellipse(cx + (td.side*12) + td.x*0.3, cy-25+td.y, 3, 4.5, 0.2, 0, Math.PI*2); c.fill();
+        if(td.y > 20){
+          c.fillStyle='rgba(96,165,250,0.5)';
+          c.beginPath(); c.ellipse(cx + (td.side*12) + td.x*0.3 + (Math.random()-0.5)*14, cy-25+td.y+7, 2, 2, 0, 0, Math.PI*2); c.fill();
+        }
+      });
+    } else {
+      // Normal eyes
+      c.fillStyle='white';
+      c.beginPath(); c.ellipse(cx-8,cy-25,6,5.5,0,0,Math.PI*2); c.fill();
+      c.beginPath(); c.ellipse(cx+8,cy-25,6,5.5,0,0,Math.PI*2); c.fill();
+      c.fillStyle='#1a1a2e';
+      c.beginPath(); c.arc(cx-6,cy-25,4,0,Math.PI*2); c.fill();
+      c.beginPath(); c.arc(cx+10,cy-25,4,0,Math.PI*2); c.fill();
+      c.fillStyle='white';
+      c.beginPath(); c.arc(cx-5,cy-27,1.5,0,Math.PI*2); c.fill();
+      c.beginPath(); c.arc(cx+11,cy-27,1.5,0,Math.PI*2); c.fill();
+    }
+
+    // Cheeks
+    c.fillStyle='rgba(255,158,181,0.65)';
+    c.beginPath(); c.ellipse(cx-14,cy-20,6,4.5,0,0,Math.PI*2); c.fill();
+    c.beginPath(); c.ellipse(cx+14,cy-20,6,4.5,0,0,Math.PI*2); c.fill();
+
+    // Long beak (hummingbird style)
+    c.strokeStyle='#92400e'; c.lineWidth=4; c.lineCap='round';
+    c.beginPath(); c.moveTo(cx,cy-34); c.lineTo(cx+36,cy-40); c.stroke();
+    c.strokeStyle='#fbbf24'; c.lineWidth=1.5;
+    c.beginPath(); c.moveTo(cx+1,cy-35); c.lineTo(cx+33,cy-41); c.stroke();
+
+    // Open beak / laugh mouth for pose 4 & 5
+    if(mockPoseMode === 4 || mockPoseMode === 5) {
+      c.fillStyle='#dc2626';
+      c.beginPath(); c.arc(cx+18,cy-37,6,0,Math.PI); c.fill();
+      c.fillStyle='#f87171';
+      c.beginPath(); c.ellipse(cx+18,cy-31,4,5,0.2,0,Math.PI*2); c.fill();
+    }
+
+    // Iridescent throat
+    const throat = c.createRadialGradient(cx,cy-12,0,cx,cy-12,11);
+    throat.addColorStop(0,'rgba(252,211,77,0.9)');
+    throat.addColorStop(0.5,'rgba(249,115,22,0.6)');
+    throat.addColorStop(1,'rgba(249,115,22,0)');
+    c.fillStyle = throat;
+    c.beginPath(); c.ellipse(cx,cy-12,9,8,0,0,Math.PI*2); c.fill();
+
+    // Pose legs (only in mock poses 1, 3, 4, 5)
+    if(mockPoseMode === 1 || mockPoseMode === 3 || mockPoseMode === 4 || mockPoseMode === 5) {
+      const kick = Math.sin(now/100) * 20;
+      c.strokeStyle = '#92400e'; c.lineWidth = 3.5; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(cx-9,cy+22); c.lineTo(cx-9+kick, cy+42); c.stroke();
+      c.beginPath(); c.moveTo(cx-9+kick,cy+42); c.lineTo(cx-9+kick-7,cy+55); c.stroke();
+      c.beginPath(); c.moveTo(cx+9,cy+22); c.lineTo(cx+9-kick, cy+42); c.stroke();
+      c.beginPath(); c.moveTo(cx+9-kick,cy+42); c.lineTo(cx+9-kick+7,cy+55); c.stroke();
+    }
+
+    // Belly scratch hand for pose 3
+    if(mockPoseMode === 3) {
+      const scratchX = Math.sin(now/80)*12;
+      c.strokeStyle='#92400e'; c.lineWidth=3;
+      c.beginPath(); c.moveTo(cx-15,cy+8); c.lineTo(cx-6+scratchX,cy+5); c.stroke();
+      c.beginPath(); c.moveTo(cx+15,cy+8); c.lineTo(cx+6-scratchX,cy+5); c.stroke();
+    }
+
+    c.restore(); // end pose transform
+  }
+
+  function loop() {
+    wingPhase += 0.85; // faster wing beats like real hummingbird
+    bodyBob += bobDir*0.18;
+    if(bodyBob>3||bodyBob<-3) bobDir*=-1;
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  // Init
+  wrap.style.pointerEvents = 'auto';
+  placeBird(window.innerWidth*0.5 - BCX, 80);
+  loop();
+  startFlying();
+
+  // First greeting
+  setTimeout(()=>{
+    hbirdChirpSound();
+    showQuote('नमस्ते! मैं हूँ आपकी हमिंगबर्ड! 🌺', 2800);
+  }, 1500);
+})();
+
+
+
+</script>
+</body>
+</html>
